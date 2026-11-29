@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>安全親水大挑戰｜中區(中教大)開放水域運動中心 攤位互動小遊戲</title>
+  <title>安全親水大挑戰｜中區(中教大)開放水域運動中心 12款英雄抽卡版</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -57,24 +57,121 @@
       overflow: hidden;
     }
 
+    /* ===== 背景動態生態層 ===== */
+    .bg-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-cloud {
+      position: absolute;
+      opacity: 0.85;
+      animation: cloudDrift linear infinite;
+    }
+
+    .bg-cloud.c1 { top: 8%; left: -160px; width: 140px; animation-duration: 36s; }
+    .bg-cloud.c2 { top: 18%; left: -200px; width: 110px; animation-duration: 46s; animation-delay: -18s; opacity: 0.72; }
+    .bg-cloud.c3 { top: 11%; left: -180px; width: 125px; animation-duration: 42s; animation-delay: -29s; opacity: 0.8; }
+
+    @keyframes cloudDrift {
+      from { transform: translateX(0); }
+      to   { transform: translateX(calc(100vw + 340px)); }
+    }
+
+    .bg-sparkle {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+
+    .bg-sparkle.s1 { top: 14%; left: 10%; animation-delay: 0s; }
+    .bg-sparkle.s2 { top: 12%; right: 12%; animation-delay: 0.9s; width: 20px; }
+    .bg-sparkle.s3 { top: 32%; right: 8%; animation-delay: 1.6s; width: 18px; }
+    .bg-sparkle.s4 { top: 36%; left: 7%; animation-delay: 2.1s; width: 18px; }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.75) rotate(0deg); opacity: 0.45; }
+      50%      { transform: scale(1.2) rotate(25deg); opacity: 1; }
+    }
+
+    .bg-bubble {
+      position: absolute;
+      bottom: -30px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,255,255,0.2));
+      border: 2px solid rgba(255,255,255,0.55);
+      animation: bubbleRise linear infinite;
+    }
+
+    .bg-bubble.b1 { left: 12%; width: 18px; height: 18px; animation-duration: 9s; }
+    .bg-bubble.b2 { left: 32%; width: 12px; height: 12px; animation-duration: 7.5s; animation-delay: -3s; }
+    .bg-bubble.b3 { left: 68%; width: 22px; height: 22px; animation-duration: 11s; animation-delay: -6s; }
+    .bg-bubble.b4 { left: 86%; width: 15px; height: 15px; animation-duration: 8.5s; animation-delay: -2s; }
+
+    @keyframes bubbleRise {
+      0%   { transform: translateY(0) translateX(0); opacity: 0; }
+      15%  { opacity: 0.65; }
+      85%  { opacity: 0.45; }
+      100% { transform: translateY(-88vh) translateX(24px); opacity: 0; }
+    }
+
+    .bg-jumping-fish {
+      position: absolute;
+      bottom: 7vh;
+      left: 14%;
+      width: 58px;
+      animation: fishLeap 7.5s ease-in-out infinite;
+    }
+
+    .bg-jumping-fish.f2 {
+      left: auto;
+      right: 13%;
+      animation-delay: -3.6s;
+      animation-duration: 8.4s;
+    }
+
+    @keyframes fishLeap {
+      0%, 72%, 100% { transform: translateY(65px) rotate(-35deg) scale(0.9); opacity: 0; }
+      78%           { opacity: 1; }
+      86%           { transform: translateY(-58px) rotate(12deg) scale(1.05); opacity: 1; }
+      95%           { transform: translateY(50px) rotate(52deg) scale(0.95); opacity: 0; }
+    }
+
     .bg-landscape {
       position: absolute;
       bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 18vh;
-      min-height: 90px;
+      left: -4%;
+      width: 108%;
+      height: 19vh;
+      min-height: 92px;
       pointer-events: none;
       z-index: 0;
     }
 
-    .bg-sparkles {
-      position: absolute;
+    .wave-layer-1 { animation: waveSway1 5.5s ease-in-out infinite; }
+    .wave-layer-2 { animation: waveSway2 4.2s ease-in-out infinite; }
+
+    @keyframes waveSway1 {
+      0%, 100% { transform: translateX(0px) translateY(0px); }
+      50%      { transform: translateX(-22px) translateY(4px); }
+    }
+
+    @keyframes waveSway2 {
+      0%, 100% { transform: translateX(0px) translateY(0px); }
+      50%      { transform: translateX(20px) translateY(-3px); }
+    }
+
+    #celebrationCanvas {
+      position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 0;
+      z-index: 250;
     }
 
     /* ===== 頂部攤位控制列 ===== */
@@ -84,7 +181,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       padding: 10px 18px 4px;
       flex-shrink: 0;
     }
@@ -98,7 +195,7 @@
       border: 3px solid var(--deep-navy);
       border-radius: 999px;
       padding: 5px 15px;
-      font-size: clamp(12px, 1.45vw, 16px);
+      font-size: clamp(12px, 1.35vw, 15.5px);
       font-weight: 700;
       box-shadow: 0 3px 0 rgba(20, 70, 138, 0.22);
     }
@@ -109,12 +206,18 @@
       border-radius: 50%;
       background: var(--coral-red);
       display: inline-block;
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.35); }
     }
 
     .kiosk-tools {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       flex-wrap: wrap;
       justify-content: flex-end;
     }
@@ -124,17 +227,19 @@
       color: var(--deep-navy);
       border: 2.5px solid var(--deep-navy);
       border-radius: 999px;
-      padding: 5px 13px;
-      font-size: clamp(12px, 1.25vw, 14.5px);
+      padding: 5px 12px;
+      font-size: clamp(11.5px, 1.15vw, 13.5px);
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
       box-shadow: 0 3px 0 rgba(20, 70, 138, 0.2);
-      transition: transform 0.12s ease;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
 
     .tool-pill:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(20, 70, 138, 0.2); }
     .tool-pill.counter-pill { background: var(--sun); cursor: default; }
+    .tool-pill.gallery-pill { background: #FFEFF5; color: #A61E4D; }
+    .tool-pill.music-on { background: #E9F8E2; color: var(--hill-deep); }
     .tool-pill.home-btn { background: var(--coral-red); color: #fff; border-color: #fff; }
 
     /* ===== 畫面容器 ===== */
@@ -146,7 +251,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 6px 18px 16px;
+      padding: 6px 18px 14px;
       min-height: 0;
       width: 100%;
       max-width: 1120px;
@@ -155,7 +260,7 @@
 
     .hidden { display: none !important; }
 
-    /* ===== 共用血量條樣式 ===== */
+    /* ===== 血量條與動畫 ===== */
     .hp-box {
       display: inline-flex;
       align-items: center;
@@ -170,25 +275,19 @@
       transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .hp-box.hurt {
-      animation: hpShake 0.36s ease;
-      background: #FFD6D1;
-    }
-
-    .hp-box.heal {
-      animation: hpPop 0.36s ease;
-      background: #E2F8D9;
-    }
+    .hp-box.hurt { animation: hpShake 0.4s ease; background: #FFD6D1; }
+    .hp-box.heal { animation: hpPop 0.42s ease; background: #E2F8D9; }
 
     @keyframes hpShake {
       0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
+      20%      { transform: translateX(-7px) rotate(-2deg); }
+      50%      { transform: translateX(7px) rotate(2deg); }
+      80%      { transform: translateX(-4px); }
     }
 
     @keyframes hpPop {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.12); }
+      45%      { transform: scale(1.16); }
     }
 
     /* ===== 1. 首頁選擇畫面 ===== */
@@ -198,6 +297,12 @@
       align-items: center;
       text-align: center;
       margin-bottom: clamp(12px, 2.2vh, 22px);
+      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
 
     .home-duck-row {
@@ -209,16 +314,26 @@
     }
 
     .mascot-float {
-      width: clamp(88px, 13vw, 142px);
+      width: clamp(92px, 13.5vw, 146px);
       height: auto;
-      animation: duckBob 2.6s ease-in-out infinite;
+      animation: duckBob 2.4s ease-in-out infinite;
       filter: drop-shadow(0 6px 8px rgba(20, 70, 138, 0.24));
       flex-shrink: 0;
     }
 
+    .mascot-oar {
+      transform-origin: 120px 135px;
+      animation: oarRow 1.6s ease-in-out infinite;
+    }
+
     @keyframes duckBob {
-      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
-      50% { transform: translateY(-8px) rotate(2deg); }
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50%      { transform: translateY(-10px) rotate(2.5deg); }
+    }
+
+    @keyframes oarRow {
+      0%, 100% { transform: rotate(-6deg); }
+      50%      { transform: rotate(8deg); }
     }
 
     .theme-tag {
@@ -241,6 +356,12 @@
       letter-spacing: 2px;
       transform: rotate(-1.5deg);
       filter: drop-shadow(0 5px 0 rgba(20, 70, 138, 0.28));
+      animation: titleFloat 3.4s ease-in-out infinite;
+    }
+
+    @keyframes titleFloat {
+      0%, 100% { transform: rotate(-1.5deg) scale(1); }
+      50%      { transform: rotate(-1deg) scale(1.02); }
     }
 
     .home-title .t-coral {
@@ -264,11 +385,11 @@
 
     .home-subtitle {
       margin-top: 8px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border: 2.5px solid var(--deep-navy);
       border-radius: 999px;
       padding: 5px 20px;
-      font-size: clamp(13px, 1.6vw, 19px);
+      font-size: clamp(13px, 1.55vw, 18.5px);
       font-weight: 700;
       color: var(--deep-navy);
     }
@@ -293,11 +414,13 @@
       align-items: center;
       text-align: center;
       gap: 9px;
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+      animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
 
-    .mode-card:hover { transform: translateY(-4px); box-shadow: 0 13px 0 var(--deep-navy); }
-    .mode-card:active { transform: translateY(4px); box-shadow: 0 4px 0 var(--deep-navy); }
+    .mode-card:nth-child(2) { animation-delay: 0.08s; }
+    .mode-card:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 14px 0 var(--deep-navy); }
+    .mode-card:active { transform: translateY(4px) scale(0.99); box-shadow: 0 4px 0 var(--deep-navy); }
     .mode-card.m-throw { background: linear-gradient(180deg, #FFF6F3 0%, #FFFDF8 100%); }
     .mode-card.m-quiz  { background: linear-gradient(180deg, #EFFBFF 0%, #FFFDF8 100%); }
 
@@ -314,24 +437,21 @@
     .mode-card.m-quiz .mode-badge { background: var(--ocean-top); }
 
     .mode-icon-box {
-      width: clamp(60px, 7.5vw, 86px);
-      height: clamp(60px, 7.5vw, 86px);
+      width: clamp(62px, 7.6vw, 88px);
+      height: clamp(62px, 7.6vw, 88px);
       display: flex;
       align-items: center;
       justify-content: center;
+      animation: gentleWiggle 3.2s ease-in-out infinite;
     }
 
-    .mode-title {
-      font-size: clamp(20px, 2.5vw, 28px);
-      font-weight: 900;
-      color: var(--deep-navy);
+    @keyframes gentleWiggle {
+      0%, 100% { transform: rotate(-4deg) scale(1); }
+      50%      { transform: rotate(5deg) scale(1.06); }
     }
 
-    .mode-desc {
-      font-size: clamp(13px, 1.4vw, 16.5px);
-      line-height: 1.5;
-      color: #355878;
-    }
+    .mode-title { font-size: clamp(20px, 2.5vw, 28px); font-weight: 900; color: var(--deep-navy); }
+    .mode-desc { font-size: clamp(13px, 1.4vw, 16.5px); line-height: 1.5; color: #355878; }
 
     .mode-cta {
       margin-top: auto;
@@ -361,7 +481,10 @@
       flex-direction: column;
       gap: clamp(9px, 1.5vh, 15px);
       max-height: 100%;
+      animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
+
+    .quiz-panel.wobble { animation: hpShake 0.36s ease; }
 
     .quiz-top-hud {
       display: flex;
@@ -386,7 +509,7 @@
 
     .river-track {
       position: relative;
-      height: 48px;
+      height: 52px;
       background: linear-gradient(90deg, #52C5FF 0%, #32B8D4 100%);
       border: 3px solid var(--deep-navy);
       border-radius: 999px;
@@ -414,19 +537,28 @@
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.55);
       border: 2.5px solid var(--deep-navy);
+      transition: transform 0.3s ease, background 0.3s ease;
     }
 
-    .track-dot.done { background: var(--sun); }
+    .track-dot.done { background: var(--sun); transform: scale(1.25); }
 
     .track-duck {
       position: absolute;
-      left: 5%;
+      left: 6%;
       top: 50%;
       transform: translate(-50%, -52%);
-      width: 54px;
-      height: 44px;
+      width: 56px;
+      height: 46px;
       z-index: 3;
-      transition: left 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: left 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .track-duck.cheer { animation: duckJump 0.55s ease; }
+
+    @keyframes duckJump {
+      0%, 100% { transform: translate(-50%, -52%) scale(1); }
+      40%      { transform: translate(-50%, -78%) scale(1.18) rotate(-8deg); }
+      70%      { transform: translate(-50%, -46%) scale(0.95) rotate(5deg); }
     }
 
     .track-flag { position: relative; z-index: 2; font-size: 22px; }
@@ -441,6 +573,7 @@
       line-height: 1.45;
       color: var(--deep-navy);
       text-align: center;
+      animation: fadeSlideUp 0.28s ease;
     }
 
     .options-list {
@@ -465,10 +598,13 @@
       align-items: center;
       gap: 14px;
       box-shadow: 0 4px 0 #9CDDFC;
-      transition: transform 0.1s ease, background 0.15s ease;
+      transition: transform 0.12s ease, background 0.15s ease;
+      animation: fadeSlideUp 0.3s ease backwards;
     }
 
-    .option-btn:hover:not(:disabled) { background: #F0FAFF; transform: translateY(-2px); }
+    .option-btn:nth-child(2) { animation-delay: 0.05s; }
+    .option-btn:nth-child(3) { animation-delay: 0.1s; }
+    .option-btn:hover:not(:disabled) { background: #F0FAFF; transform: translateY(-2px) scale(1.008); }
     .option-btn:active:not(:disabled) { transform: translateY(2px); }
     .option-btn:disabled { cursor: default; }
 
@@ -486,9 +622,9 @@
       flex-shrink: 0;
     }
 
-    .option-btn.correct { background: #E9F8E2; border-color: var(--hill-deep); box-shadow: 0 4px 0 #9DC97A; }
+    .option-btn.correct { background: #E9F8E2; border-color: var(--hill-deep); box-shadow: 0 4px 0 #9DC97A; animation: hpPop 0.35s ease; }
     .option-btn.correct .opt-letter { background: var(--hill-green); color: #fff; border-color: var(--hill-deep); }
-    .option-btn.wrong { background: #FFEBE8; border-color: var(--coral-red); box-shadow: 0 4px 0 #F2A59B; }
+    .option-btn.wrong { background: #FFEBE8; border-color: var(--coral-red); box-shadow: 0 4px 0 #F2A59B; animation: hpShake 0.35s ease; }
     .option-btn.wrong .opt-letter { background: var(--coral-red); color: #fff; }
 
     .feedback-bar {
@@ -545,6 +681,7 @@
       display: flex;
       flex-direction: column;
       gap: 9px;
+      animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .throw-hud {
@@ -638,13 +775,13 @@
       box-shadow: 0 2px 0 var(--deep-navy);
     }
 
-    /* ===== 彈出互動視窗（急救答題復活 / 快問快答連闖詢問） ===== */
+    /* ===== 彈窗 ===== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 100;
-      background: rgba(16, 33, 54, 0.68);
-      backdrop-filter: blur(4px);
+      z-index: 120;
+      background: rgba(16, 33, 54, 0.72);
+      backdrop-filter: blur(5px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -678,35 +815,323 @@
     }
 
     .modal-badge.green { background: var(--hill-green); }
+    .modal-title { font-size: clamp(22px, 2.8vw, 31px); font-weight: 900; color: var(--deep-navy); }
+    .modal-sub { font-size: clamp(15px, 1.6vw, 18.5px); font-weight: 700; color: #355878; line-height: 1.55; }
 
-    .modal-title {
-      font-size: clamp(22px, 2.8vw, 32px);
-      font-weight: 900;
-      color: var(--deep-navy);
+    /* ===== 抽卡開獎過場動畫層 ===== */
+    .gacha-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: radial-gradient(circle at center, rgba(20, 70, 138, 0.92), rgba(7, 22, 43, 0.96));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      color: #fff;
+      text-align: center;
     }
 
-    .modal-sub {
-      font-size: clamp(15px, 1.65vw, 19px);
+    .gacha-mystery-card {
+      width: 190px;
+      height: 240px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #FFD15C, #F47A38, #32B8D4);
+      border: 6px solid #FFFFFF;
+      box-shadow: 0 0 40px rgba(255, 209, 92, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 64px;
+      animation: gachaShake 0.55s ease-in-out infinite;
+    }
+
+    .gacha-mystery-card.is-ssr {
+      background: linear-gradient(135deg, #FFE066, #FF6B6B, #A855F7, #38BDF8, #4ADE80);
+      box-shadow: 0 0 70px rgba(255, 224, 102, 1), 0 0 110px rgba(255, 107, 107, 0.8);
+    }
+
+    @keyframes gachaShake {
+      0%, 100% { transform: rotate(-6deg) scale(1); }
+      25%      { transform: rotate(7deg) scale(1.08); }
+      50%      { transform: rotate(-7deg) scale(1.12); }
+      75%      { transform: rotate(6deg) scale(1.06); }
+    }
+
+    .gacha-text {
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 900;
+      color: var(--sun);
+      letter-spacing: 2px;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ===== 4. 專屬小英雄紀念照（R / SR / SSR 稀有度外觀） ===== */
+    .result-layout {
+      width: 100%;
+      max-width: 910px;
+      display: grid;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: clamp(14px, 2.5vw, 26px);
+      align-items: center;
+      animation: popIn 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .hero-photo-polaroid {
+      position: relative;
+      background: var(--white);
+      border: 4.5px solid var(--deep-navy);
+      border-radius: 26px;
+      padding: 14px 14px 18px;
+      box-shadow: 0 12px 0 rgba(20, 70, 138, 0.32);
+      transform: rotate(-1.6deg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: polaroidFloat 3.4s ease-in-out infinite;
+    }
+
+    .hero-photo-polaroid.rarity-SR {
+      background: linear-gradient(150deg, #FFFFFF 0%, #E7F7FF 55%, #F0ECFF 100%);
+      border-color: #2563EB;
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.65), 0 12px 0 #1E40AF;
+    }
+
+    .hero-photo-polaroid.rarity-SSR {
+      background: linear-gradient(135deg, #FFFDF0 0%, #FFEFA8 35%, #FFD6E8 70%, #D9F7FF 100%);
+      border: 5px solid #D97706;
+      box-shadow:
+        0 0 38px rgba(255, 209, 92, 0.95),
+        0 0 70px rgba(255, 107, 157, 0.55),
+        0 12px 0 #92400E;
+      animation: polaroidFloat 2.8s ease-in-out infinite, ssrGlowPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes ssrGlowPulse {
+      0%, 100% { filter: brightness(1); }
+      50%      { filter: brightness(1.06); }
+    }
+
+    @keyframes polaroidFloat {
+      0%, 100% { transform: rotate(-1.6deg) translateY(0); }
+      50%      { transform: rotate(-0.6deg) translateY(-6px); }
+    }
+
+    .polaroid-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(2deg);
+      width: 108px;
+      height: 24px;
+      border-radius: 5px;
+      background: repeating-linear-gradient(45deg, #FFE08A, #FFE08A 8px, #FFD15C 8px, #FFD15C 16px);
+      border: 2px solid rgba(20, 70, 138, 0.35);
+      opacity: 0.94;
+      z-index: 6;
+    }
+
+    .hero-photo-polaroid.rarity-SSR .polaroid-tape {
+      background: linear-gradient(90deg, #FF6B6B, #FFD15C, #4ADE80, #38BDF8, #C084FC);
+    }
+
+    .rarity-corner-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 6;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+      border: 2.5px solid var(--deep-navy);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+      letter-spacing: 0.5px;
+    }
+
+    .rarity-corner-pill.r-R    { background: #FFFFFF; color: var(--deep-navy); }
+    .rarity-corner-pill.r-SR   { background: linear-gradient(90deg, #38BDF8, #6366F1); color: #FFFFFF; border-color: #FFFFFF; }
+    .rarity-corner-pill.r-SSR  { background: linear-gradient(90deg, #FF5E62, #FFD15C, #FF9966); color: #14468A; border-color: #FFFFFF; animation: hpPop 1.4s ease-in-out infinite; }
+    .rarity-corner-pill.r-TRY  { background: #E9F8E2; color: var(--hill-deep); }
+
+     .hero-photo-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(200px, 34vh, 285px); /* 改用明確響應式高度，徹底避免往下蓋到標籤 */
+      flex-shrink: 0;
+      border-radius: 16px;
+      border: 3px solid var(--deep-navy);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bg-sky     { background: linear-gradient(180deg, #0098C8 0%, #5CD0D4 65%, #F6C8A8 100%); }
+    .bg-teal    { background: linear-gradient(180deg, #0D70B8 0%, #24B4C6 65%, #B8F2E6 100%); }
+    .bg-sunset  { background: linear-gradient(180deg, #FF7E5F 0%, #FEB47B 55%, #FFE194 100%); }
+    .bg-mint    { background: linear-gradient(180deg, #3BB2B8 0%, #86E3CE 60%, #D0F4DE 100%); }
+    .bg-ocean-bubble  { background: linear-gradient(180deg, #0077B6 0%, #00B4D8 60%, #90E0EF 100%); }
+    .bg-river   { background: linear-gradient(180deg, #57B894 0%, #A9E4B8 60%, #FFF3C4 100%); }
+    .bg-wave    { background: linear-gradient(180deg, #023E8A 0%, #0096C7 55%, #CAF0F8 100%); }
+    .bg-night   { background: linear-gradient(180deg, #0F172A 0%, #1E3A8A 60%, #3B82F6 100%); }
+    .bg-coach   { background: linear-gradient(180deg, #14468A 0%, #2563EB 55%, #FDE68A 100%); }
+    .bg-gold    { background: radial-gradient(circle at 50% 45%, #FFF8C9 0%, #FFD15C 48%, #EA580C 100%); }
+    .bg-aurora  { background: linear-gradient(135deg, #2E1065 0%, #06B6D4 38%, #4ADE80 68%, #F472B6 100%); }
+    .bg-prism   { background: linear-gradient(135deg, #1E1B4B 0%, #7C3AED 32%, #EC4899 64%, #38BDF8 100%); }
+
+    .sunburst-rays {
+      position: absolute;
+      width: 190%;
+      height: 190%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 255, 255, 0.22) 0deg 15deg,
+        transparent 15deg 30deg
+      );
+      animation: spinRays 16s linear infinite;
+    }
+
+    @keyframes spinRays {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .holo-sheen {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      display: none;
+    }
+
+    .rarity-SR .holo-sheen {
+      display: block;
+      background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.45) 48%, rgba(125, 211, 252, 0.35) 54%, transparent 72%);
+      background-size: 240% 240%;
+      animation: sheenSweep 3.2s linear infinite;
+    }
+
+    .rarity-SSR .holo-sheen {
+      display: block;
+      background: linear-gradient(115deg, transparent 20%, rgba(255, 238, 130, 0.55) 40%, rgba(255, 130, 210, 0.45) 50%, rgba(120, 230, 255, 0.5) 60%, transparent 78%);
+      background-size: 260% 260%;
+      animation: sheenSweep 2.1s linear infinite;
+    }
+
+    @keyframes sheenSweep {
+      0%   { background-position: 140% 0%; }
+      100% { background-position: -140% 0%; }
+    }
+
+    .hero-svg-host {
+      position: relative;
+      z-index: 2;
+      width: 88%;
+      height: 92%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: heroCheer 2s ease-in-out infinite;
+      filter: drop-shadow(0 6px 6px rgba(20, 70, 138, 0.28));
+    }
+
+    .hero-svg-host svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes heroCheer {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40%      { transform: translateY(-7px) scale(1.03); }
+      65%      { transform: translateY(-2px) scale(1.01); }
+    }
+
+    .hero-cape {
+      transform-origin: 120px 108px;
+      animation: capeFlutter 0.7s ease-in-out infinite alternate;
+    }
+
+    @keyframes capeFlutter {
+      from { transform: skewX(-4deg) scaleX(0.97); }
+      to   { transform: skewX(6deg) scaleX(1.04); }
+    }
+
+    .hero-cert-stamp {
+      position: absolute;
+      right: 9px;
+      bottom: 9px;
+      z-index: 6;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--sun);
+      border: 3px solid var(--coral-red);
+      color: var(--coral-red);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 12px;
+      line-height: 1.15;
+      transform: rotate(12deg);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .polaroid-footer {
+      width: 100%;
+      text-align: center;
+      position: relative;
+      z-index: 3;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .hero-rank-label {
+      display: inline-block;
+      background: var(--coral-red);
+      color: #fff;
+      border: 2.5px solid var(--deep-navy);
+      border-radius: 999px;
+      padding: 3px 15px;
+      font-size: clamp(14px, 1.55vw, 18px);
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .rarity-SR .hero-rank-label { background: linear-gradient(90deg, #2563EB, #7C3AED); }
+    .rarity-SSR .hero-rank-label { background: linear-gradient(90deg, #D97706, #DC2626, #9333EA); }
+
+    .hero-card-slogan {
+      font-size: clamp(12px, 1.25vw, 14.5px);
       font-weight: 700;
       color: #355878;
-      line-height: 1.5;
+      margin-bottom: 2px;
     }
 
-    /* ===== 4. 過關與領獎結算畫面 ===== */
-    .result-card {
-      width: 100%;
-      max-width: 680px;
+    .polaroid-sign {
+      font-size: clamp(11px, 1.1vw, 13px);
+      font-weight: 700;
+      color: #64748B;
+    }
+
+    .result-info-card {
       background: var(--cream);
-      border: 4.5px solid var(--deep-navy);
-      border-radius: 32px;
-      padding: clamp(20px, 3.2vw, 34px);
-      box-shadow: 0 12px 0 rgba(20, 70, 138, 0.32);
+      border: 4px solid var(--deep-navy);
+      border-radius: 28px;
+      padding: clamp(16px, 2.5vw, 26px);
+      box-shadow: 0 10px 0 rgba(20, 70, 138, 0.3);
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 13px;
-      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      gap: 10px;
     }
 
     @keyframes popIn {
@@ -714,26 +1139,32 @@
       to   { opacity: 1; transform: scale(1); }
     }
 
-    .result-stars { font-size: clamp(34px, 4.8vw, 50px); letter-spacing: 6px; line-height: 1; }
-    .result-title { font-size: clamp(24px, 3.4vw, 38px); font-weight: 900; color: var(--coral-red); }
-    .result-score-line { font-size: clamp(17px, 2.1vw, 23px); font-weight: 900; color: var(--deep-navy); }
+    .result-stars { font-size: clamp(30px, 4vw, 44px); letter-spacing: 5px; line-height: 1; }
+    .result-title { font-size: clamp(21px, 2.8vw, 32px); font-weight: 900; color: var(--coral-red); }
+    .result-score-line { font-size: clamp(15.5px, 1.8vw, 21px); font-weight: 900; color: var(--deep-navy); }
 
-    .prize-banner {
+    .photo-cheer-banner {
       width: 100%;
       background: var(--sun);
-      border: 3.5px dashed var(--deep-navy);
-      border-radius: 20px;
-      padding: 13px 18px;
-      font-size: clamp(16px, 1.9vw, 22px);
+      border: 3px dashed var(--deep-navy);
+      border-radius: 18px;
+      padding: 10px 14px;
+      font-size: clamp(14px, 1.6vw, 18px);
       font-weight: 900;
       color: var(--deep-navy);
       line-height: 1.45;
     }
 
-    .prize-banner.retry { background: #E8F8FD; }
+    .photo-cheer-banner.ssr-banner {
+      background: linear-gradient(90deg, #FFF3B0, #FFD6E8, #D9F7FF);
+      border-color: #D97706;
+      color: #9A3412;
+    }
+
+    .photo-cheer-banner.retry { background: #E8F8FD; }
 
     .result-tip {
-      font-size: clamp(13.5px, 1.45vw, 16.5px);
+      font-size: clamp(12.5px, 1.35vw, 15.5px);
       color: #355878;
       font-weight: 700;
       line-height: 1.5;
@@ -741,69 +1172,319 @@
 
     .result-btns {
       display: flex;
-      gap: 12px;
+      gap: 9px;
       width: 100%;
       justify-content: center;
       flex-wrap: wrap;
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .big-btn {
       flex: 1;
-      min-width: 175px;
-      padding: 13px 18px;
+      min-width: 135px;
+      padding: 11px 14px;
       border-radius: 999px;
-      border: 3.5px solid var(--deep-navy);
-      font-size: clamp(15px, 1.75vw, 20px);
+      border: 3px solid var(--deep-navy);
+      font-size: clamp(13.5px, 1.5vw, 17.5px);
       font-weight: 900;
       font-family: inherit;
       cursor: pointer;
       box-shadow: 0 5px 0 var(--deep-navy);
+      transition: transform 0.1s ease;
     }
 
     .big-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--deep-navy); }
-    .big-btn.primary { background: var(--coral-red); color: #fff; }
-    .big-btn.success { background: var(--hill-green); color: #fff; }
+    .big-btn.primary   { background: var(--coral-red); color: #fff; }
+    .big-btn.success   { background: var(--hill-green); color: #fff; }
+    .big-btn.firework  { background: var(--orange); color: #fff; }
     .big-btn.secondary { background: var(--white); color: var(--deep-navy); }
 
-    @media (max-width: 720px) {
+    /* ===== 12 款小英雄收集圖鑑彈窗 ===== */
+    .gallery-modal-card {
+      width: 100%;
+      max-width: 960px;
+      max-height: 88dvh;
+      background: var(--cream);
+      border: 4.5px solid var(--deep-navy);
+      border-radius: 28px;
+      padding: 18px 20px;
+      box-shadow: 0 12px 0 rgba(20, 70, 138, 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: popIn 0.28s ease;
+    }
+
+    .gallery-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 2.5px dashed #9CCEE8;
+    }
+
+    .gallery-title {
+      font-size: clamp(19px, 2.3vw, 26px);
+      font-weight: 900;
+      color: var(--deep-navy);
+    }
+
+    .gallery-grid {
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding: 4px 2px 6px;
+    }
+
+    .g-card {
+      background: var(--white);
+      border: 3px solid var(--deep-navy);
+      border-radius: 16px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      text-align: center;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+
+    .g-card:hover:not(.locked) { transform: translateY(-3px); }
+    .g-card.locked { background: #EDF3F7; opacity: 0.78; cursor: default; }
+    .g-card.g-SR:not(.locked)  { border-color: #2563EB; background: #F0F9FF; }
+    .g-card.g-SSR:not(.locked) { border-color: #D97706; background: linear-gradient(135deg, #FFFDF0, #FFE8A3); box-shadow: 0 0 12px rgba(255, 209, 92, 0.7); }
+
+    .g-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3.2;
+      border-radius: 10px;
+      border: 2px solid var(--deep-navy);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .g-card.locked .g-thumb {
+      background: #CBD5E1;
+      font-size: 32px;
+      font-weight: 900;
+      color: #64748B;
+    }
+
+    .g-thumb svg { width: 88%; height: 92%; }
+
+    .g-tag {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1.5px solid var(--deep-navy);
+      background: #fff;
+    }
+
+    .g-SR .g-tag  { background: #2563EB; color: #fff; border-color: #1E40AF; }
+    .g-SSR .g-tag { background: linear-gradient(90deg, #EA580C, #F59E0B); color: #fff; border-color: #92400E; }
+
+    .g-name { font-size: 13px; font-weight: 900; color: var(--deep-navy); line-height: 1.25; }
+    .g-prob { font-size: 11px; font-weight: 700; color: #64748B; }
+
+    @media (max-width: 780px) {
       .mode-grid { grid-template-columns: 1fr; max-width: 440px; }
-      .mode-card { flex-direction: row; text-align: left; padding: 14px; gap: 12px; }
+      .mode-card { flex-direction: row; text-align: left; padding: 13px; gap: 12px; }
       .mode-icon-box { width: 56px; height: 56px; flex-shrink: 0; }
       .mode-cta { width: auto; padding: 8px 14px; font-size: 14px; }
       .home-duck-row { flex-direction: column; gap: 6px; }
       .kiosk-bar { padding: 8px 12px 4px; }
       .throw-action-btn { width: 100%; }
+      .result-layout { grid-template-columns: 1fr; max-width: 460px; overflow-y: auto; }
+      .hero-photo-polaroid { max-width: 300px; margin: 0 auto; transform: none; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  /* ===== 英雄卡放大跳出與縮放動畫 ===== */
+    #heroPolaroid { cursor: zoom-in; }
+
+    .zoom-hint-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 6;
+      background: rgba(20, 70, 138, 0.82);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      pointer-events: none;
+    }
+
+    .hero-zoom-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background: rgba(11, 27, 48, 0);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 18px;
+      cursor: zoom-out;
+      transition: background 0.34s ease, backdrop-filter 0.34s ease;
+    }
+
+    .hero-zoom-overlay.active {
+      background: rgba(11, 27, 48, 0.78);
+      backdrop-filter: blur(5px);
+    }
+
+    .hero-zoom-mount {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-zoom-mount .hero-photo-polaroid {
+      width: min(88vw, 520px);
+      padding: 18px 18px 22px;
+      animation: none !important;
+      transform: none;
+      cursor: zoom-out;
+      will-change: transform, opacity;
+    }
+
+    .hero-zoom-mount .hero-photo-polaroid.rarity-SSR {
+      animation: ssrGlowPulse 2.2s ease-in-out infinite !important;
+    }
+
+    .hero-zoom-mount .hero-photo-stage {
+      height: clamp(250px, 47vh, 385px) !important;
+    }
+
+    .hero-zoom-mount .zoom-hint-tag { display: none; }
+    .hero-zoom-mount .rarity-corner-pill { font-size: 15px; padding: 5px 15px; }
+    .hero-zoom-mount .hero-cert-stamp { width: 82px; height: 82px; font-size: 14px; }
+    .hero-zoom-mount .hero-rank-label { font-size: clamp(18px, 2.3vw, 25px); padding: 5px 22px; }
+    .hero-zoom-mount .hero-card-slogan { font-size: clamp(14px, 1.55vw, 18px); }
+    .hero-zoom-mount .polaroid-sign { font-size: clamp(12px, 1.2vw, 15px); }
+
+    .hero-zoom-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .hero-zoom-overlay.active .hero-zoom-actions {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  /* ===== SSR 專屬發光彩虹三顆星 ===== */
+    .result-stars.ssr-stars {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      letter-spacing: 0;
+      animation: ssrStarAura 1.8s ease-in-out infinite;
+    }
+
+    .result-stars.ssr-stars span {
+      display: inline-block;
+      font-size: clamp(38px, 4.8vw, 54px);
+      line-height: 1;
+      background: linear-gradient(90deg, #FF5E62 0%, #FFD15C 20%, #4ADE80 40%, #38BDF8 60%, #C084FC 80%, #FF5E62 100%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: ssrRainbowFlow 2s linear infinite, ssrStarJump 1.3s ease-in-out infinite;
+    }
+
+    .result-stars.ssr-stars span:nth-child(2) { animation-delay: 0s, 0.18s; }
+    .result-stars.ssr-stars span:nth-child(3) { animation-delay: 0s, 0.36s; }
+
+    @keyframes ssrRainbowFlow {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    @keyframes ssrStarJump {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-6px) scale(1.16); }
+    }
+
+    @keyframes ssrStarAura {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 209, 92, 0.95)) drop-shadow(0 0 16px rgba(244, 114, 182, 0.7)); }
+      50%      { filter: drop-shadow(0 0 14px rgba(255, 230, 100, 1)) drop-shadow(0 0 26px rgba(56, 189, 248, 0.95)); }
     }
   </style>
 </head>
 <body>
+  <canvas id="celebrationCanvas"></canvas>
+
   <div class="app-shell">
-    <!-- 背景四角白星芒 -->
-    <svg class="bg-sparkles" viewBox="0 0 1200 700" preserveAspectRatio="none">
-      <path d="M120,90 L124,102 L136,106 L124,110 L120,122 L116,110 L104,106 L116,102 Z" fill="#FFFFFF" opacity="0.85"/>
-      <path d="M1060,80 L1064,90 L1074,94 L1064,98 L1060,108 L1056,98 L1046,94 L1056,90 Z" fill="#FFFFFF" opacity="0.85"/>
-      <path d="M980,210 L983,218 L991,221 L983,224 L980,232 L977,224 L969,221 L977,218 Z" fill="#FFFFFF" opacity="0.75"/>
-      <path d="M210,240 L213,248 L221,251 L213,254 L210,262 L207,254 L199,251 L207,248 Z" fill="#FFFFFF" opacity="0.75"/>
-    </svg>
+    <!-- 背景動態裝飾層 -->
+    <div class="bg-layer">
+      <svg class="bg-cloud c1" viewBox="0 0 160 80"><path d="M35,66 C18,66 10,54 14,42 C17,32 28,28 36,30 C41,15 58,10 74,16 C83,8 104,10 112,24 C128,23 144,33 144,48 C144,59 134,66 120,66 Z" fill="#FFFFFF"/></svg>
+      <svg class="bg-cloud c2" viewBox="0 0 160 80"><path d="M35,66 C18,66 10,54 14,42 C17,32 28,28 36,30 C41,15 58,10 74,16 C83,8 104,10 112,24 C128,23 144,33 144,48 C144,59 134,66 120,66 Z" fill="#FFFFFF"/></svg>
+      <svg class="bg-cloud c3" viewBox="0 0 160 80"><path d="M35,66 C18,66 10,54 14,42 C17,32 28,28 36,30 C41,15 58,10 74,16 C83,8 104,10 112,24 C128,23 144,33 144,48 C144,59 134,66 120,66 Z" fill="#FFFFFF"/></svg>
 
-    <!-- 背景草綠山丘與海浪 -->
-    <svg class="bg-landscape" viewBox="0 0 1440 220" preserveAspectRatio="none">
-      <path d="M120,170 Q340,20 560,140 Q820,5 1120,155 Q1280,60 1440,140 L1440,220 L0,220 Z" fill="#79A637" opacity="0.68"/>
-      <path d="M0,165 Q210,65 440,160 T980,150 T1440,168 L1440,220 L0,220 Z" fill="#5B8F35" opacity="0.5"/>
-      <path d="M0,145 Q130,98 260,145 T520,145 T780,145 T1040,145 T1300,145 T1440,145 L1440,220 L0,220 Z" fill="#0D70B8"/>
-      <path d="M0,172 Q110,136 220,172 T440,172 T660,172 T880,172 T1100,172 T1320,172 T1440,172 L1440,220 L0,220 Z" fill="#1689CB"/>
-    </svg>
+      <svg class="bg-sparkle s1" viewBox="0 0 40 40"><path d="M20,2 L24,16 L38,20 L24,24 L20,38 L16,24 L2,20 L16,16 Z" fill="#FFFFFF"/></svg>
+      <svg class="bg-sparkle s2" viewBox="0 0 40 40"><path d="M20,2 L24,16 L38,20 L24,24 L20,38 L16,24 L2,20 L16,16 Z" fill="#FFFFFF"/></svg>
+      <svg class="bg-sparkle s3" viewBox="0 0 40 40"><path d="M20,2 L24,16 L38,20 L24,24 L20,38 L16,24 L2,20 L16,16 Z" fill="#FFFFFF"/></svg>
+      <svg class="bg-sparkle s4" viewBox="0 0 40 40"><path d="M20,2 L24,16 L38,20 L24,24 L20,38 L16,24 L2,20 L16,16 Z" fill="#FFFFFF"/></svg>
 
-    <!-- 頂部攤位控制列 -->
+      <span class="bg-bubble b1"></span>
+      <span class="bg-bubble b2"></span>
+      <span class="bg-bubble b3"></span>
+      <span class="bg-bubble b4"></span>
+
+      <svg class="bg-jumping-fish" viewBox="0 0 110 75">
+        <path d="M78,38 L102,18 L98,38 L102,58 Z" fill="#FFD15C" stroke="#14468A" stroke-width="4" stroke-linejoin="round"/>
+        <ellipse cx="48" cy="38" rx="34" ry="24" fill="#F47A38" stroke="#14468A" stroke-width="4"/>
+        <path d="M44,16 Q52,38 44,60" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.88"/>
+        <circle cx="29" cy="34" r="4" fill="#14468A"/>
+        <circle cx="27.5" cy="32.5" r="1.4" fill="#FFFFFF"/>
+        <path d="M18,41 Q23,46 28,42" fill="none" stroke="#14468A" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <svg class="bg-jumping-fish f2" viewBox="0 0 110 75">
+        <path d="M78,38 L102,18 L98,38 L102,58 Z" fill="#FFD15C" stroke="#14468A" stroke-width="4" stroke-linejoin="round"/>
+        <ellipse cx="48" cy="38" rx="34" ry="24" fill="#F47A38" stroke="#14468A" stroke-width="4"/>
+        <path d="M44,16 Q52,38 44,60" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.88"/>
+        <circle cx="29" cy="34" r="4" fill="#14468A"/>
+        <circle cx="27.5" cy="32.5" r="1.4" fill="#FFFFFF"/>
+        <path d="M18,41 Q23,46 28,42" fill="none" stroke="#14468A" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+
+      <svg class="bg-landscape" viewBox="0 0 1440 220" preserveAspectRatio="none">
+        <path d="M120,170 Q340,20 560,140 Q820,5 1120,155 Q1280,60 1440,140 L1440,220 L0,220 Z" fill="#79A637" opacity="0.68"/>
+        <path d="M0,165 Q210,65 440,160 T980,150 T1440,168 L1440,220 L0,220 Z" fill="#5B8F35" opacity="0.5"/>
+        <path class="wave-layer-1" d="M0,145 Q130,98 260,145 T520,145 T780,145 T1040,145 T1300,145 T1440,145 L1440,220 L0,220 Z" fill="#0D70B8"/>
+        <path class="wave-layer-2" d="M0,172 Q110,136 220,172 T440,172 T660,172 T880,172 T1100,172 T1320,172 T1440,172 L1440,220 L0,220 Z" fill="#1689CB"/>
+      </svg>
+    </div>
+
+    <!-- 頂部攤位控制列（已移除題庫剩餘數標籤） -->
     <header class="kiosk-bar">
       <div class="brand-pill">
         <span class="dot"></span>
         <span>中區（中教大）開放水域運動中心</span>
       </div>
       <div class="kiosk-tools">
-        <span class="tool-pill" id="deckStatusPill" title="系統自動輪播不重複題目">📚 題庫 32 題（不重複）</span>
-        <span class="tool-pill counter-pill" id="counterPill" title="雙擊可歸零計數">🏆 今日已挑戰 <strong id="playCount">0</strong> 人次</span>
+        <button class="tool-pill gallery-pill" id="openGalleryBtn">📖 英雄圖鑑 <strong id="galleryCount">0</strong>/12</button>
+        <span class="tool-pill counter-pill" id="counterPill" title="雙擊可歸零計數">🏆 挑戰 <strong id="playCount">0</strong> 人次</span>
+        <button class="tool-pill music-on" id="bgmBtn">🎵 音樂開</button>
         <button class="tool-pill" id="soundBtn">🔊 音效開</button>
         <button class="tool-pill" id="fsBtn">⛶ 全螢幕</button>
         <button class="tool-pill home-btn hidden" id="backHomeBtn">🏠 回首頁</button>
@@ -837,27 +1518,28 @@
             <circle cx="105" cy="167" r="3" fill="#14468A"/>
             <circle cx="135" cy="167" r="3" fill="#14468A"/>
             <path d="M113,169 Q120,175 127,169" fill="none" stroke="#14468A" stroke-width="3" stroke-linecap="round"/>
-            <line x1="42" y1="108" x2="198" y2="162" stroke="#14468A" stroke-width="7" stroke-linecap="round"/>
-            <line x1="42" y1="108" x2="198" y2="162" stroke="#E2E8F0" stroke-width="2.5" stroke-linecap="round"/>
-            <ellipse cx="32" cy="104" rx="22" ry="11" transform="rotate(19 32 104)" fill="#FFD15C" stroke="#14468A" stroke-width="4"/>
-            <ellipse cx="208" cy="166" rx="22" ry="11" transform="rotate(19 208 166)" fill="#FFD15C" stroke="#14468A" stroke-width="4"/>
-            <circle cx="90" cy="124" r="9.5" fill="#FFE169" stroke="#14468A" stroke-width="4"/>
-            <circle cx="148" cy="144" r="9.5" fill="#FFE169" stroke="#14468A" stroke-width="4"/>
+            <g class="mascot-oar">
+              <line x1="42" y1="108" x2="198" y2="162" stroke="#14468A" stroke-width="7" stroke-linecap="round"/>
+              <line x1="42" y1="108" x2="198" y2="162" stroke="#E2E8F0" stroke-width="2.5" stroke-linecap="round"/>
+              <ellipse cx="32" cy="104" rx="22" ry="11" transform="rotate(19 32 104)" fill="#FFD15C" stroke="#14468A" stroke-width="4"/>
+              <ellipse cx="208" cy="166" rx="22" ry="11" transform="rotate(19 208 166)" fill="#FFD15C" stroke="#14468A" stroke-width="4"/>
+              <circle cx="90" cy="124" r="9.5" fill="#FFE169" stroke="#14468A" stroke-width="4"/>
+              <circle cx="148" cy="144" r="9.5" fill="#FFE169" stroke="#14468A" stroke-width="4"/>
+            </g>
             <path d="M16,188 Q36,178 56,188 T96,188 T136,188 T176,188 T224,188" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
           </svg>
 
           <div>
-            <div class="theme-tag">✦ 山聚海樂・躍動未來｜血量挑戰 × 32 題不重複題庫 ✦</div>
+            <div class="theme-tag">✦ 山聚海樂・躍動未來｜12 款水域英雄照隨機解鎖（含 3 款超稀有 SSR）✦</div>
             <h1 class="home-title">
               <span class="t-coral">安全親水</span><span class="t-star">×</span><span class="t-navy">闖關大挑戰</span>
             </h1>
-            <div class="home-subtitle">守護你的愛心血量完成挑戰，就能向關主領取過關好禮！</div>
+            <div class="home-subtitle">守護愛心血量完成挑戰，隨機抽出一張專屬小英雄紀念照合照留念！</div>
           </div>
         </div>
       </div>
 
       <div class="mode-grid">
-        <!-- 模式一：神準拋繩救援王 -->
         <div class="mode-card m-throw" id="startThrowBtn" role="button" tabindex="0">
           <span class="mode-badge">🔥 5 格血量 × 3 大水岸關卡</span>
           <div class="mode-icon-box">
@@ -874,14 +1556,13 @@
           </div>
           <div style="flex:1">
             <h2 class="mode-title">🎯 神準拋繩救援王</h2>
-            <p class="mode-desc">擁有 5 顆愛心血量！挑戰平靜水岸、康橋微風、葫蘆墩激流，救起 5 隻過關、10 隻滿關金牌，沒血還能答題復活！</p>
+            <p class="mode-desc">5 顆愛心挑戰平靜水岸、康橋微風、葫蘆墩激流！救起 5 隻即可抽取隨機小英雄照，沒血還能答題復活！</p>
           </div>
           <div class="mode-cta">立刻挑戰拋繩 ➔</div>
         </div>
 
-        <!-- 模式二：水域安全快問快答 -->
         <div class="mode-card m-quiz" id="startQuizBtn" role="button" tabindex="0">
-          <span class="mode-badge">📘 3 格血量 × 32 題不重複輪抽</span>
+          <span class="mode-badge">📘 3 格血量 × 5 題隨機出題</span>
           <div class="mode-icon-box">
             <svg viewBox="0 0 96 96" width="100%" height="100%">
               <circle cx="48" cy="48" r="40" fill="#FFFFFF" stroke="#14468A" stroke-width="4"/>
@@ -895,7 +1576,7 @@
           </div>
           <div style="flex:1">
             <h2 class="mode-title">🛶 水域安全快問快答</h2>
-            <p class="mode-desc">每次抽出 5 題全新水域安全題，答錯扣 1 血！完成 5 題即過關，還能帶著剩餘血量連闖下一輪衝高分！</p>
+            <p class="mode-desc">每次抽出 5 題全新安全題，答對 3 題即解鎖抽卡拿小英雄照，還能帶著剩餘血量繼續連闖下一輪！</p>
           </div>
           <div class="mode-cta">開始 5 題挑戰 ➔</div>
         </div>
@@ -904,21 +1585,16 @@
 
     <!-- ==================== 2. 水域安全快問快答畫面 ==================== -->
     <section class="screen hidden" id="screen-quiz">
-      <div class="quiz-panel">
+      <div class="quiz-panel" id="quizPanel">
         <div class="quiz-top-hud">
           <div class="hp-box" id="qHpBox">血量：<span id="qHpHearts">❤️❤️❤️</span></div>
           <div class="hud-chip stage-chip">🚩 第 <span id="qRoundNum">1</span> 輪（第 <span id="qIndex">1</span> / 5 題）</div>
           <div class="hud-chip score-chip">⭐ 累計答對：<span id="qTotalScore">0</span> 題</div>
         </div>
 
-        <!-- 小鴨河道進度條 -->
         <div class="river-track">
           <div class="track-dots" id="trackDots">
-            <span class="track-dot"></span>
-            <span class="track-dot"></span>
-            <span class="track-dot"></span>
-            <span class="track-dot"></span>
-            <span class="track-dot"></span>
+            <span class="track-dot"></span><span class="track-dot"></span><span class="track-dot"></span><span class="track-dot"></span><span class="track-dot"></span>
           </div>
           <svg class="track-duck" id="trackDuck" viewBox="0 0 120 100">
             <circle cx="60" cy="34" r="18" fill="#FFE169" stroke="#14468A" stroke-width="3.5"/>
@@ -958,7 +1634,7 @@
         </div>
 
         <div class="throw-controls">
-          <div class="safety-tip-pill" id="throwTipBar">
+          <div class="safety-tip-pill">
             💡 <strong>救援秘訣</strong>：抓緊繩尾、瞄準小鴨身旁！<strong>3 連擊</strong>或救到<strong>✨金色小鴨</strong>可回復 1 格血量，沒血還能答題復活！
           </div>
           <button class="throw-action-btn" id="throwHoldBtn">🎯 按住蓄力・放開拋繩！</button>
@@ -966,36 +1642,65 @@
       </div>
     </section>
 
-    <!-- ==================== 4. 過關領獎結算畫面 ==================== -->
+    <!-- ==================== 4. 專屬小英雄紀念照＆煙火結算畫面 ==================== -->
     <section class="screen hidden" id="screen-result">
-      <div class="result-card">
-        <div class="result-stars" id="resStars">⭐⭐⭐</div>
-        <h2 class="result-title" id="resTitle">挑戰成功！金牌水域小達人</h2>
-        <div class="result-score-line" id="resScoreLine">答對 5 / 5 題！</div>
-        <div class="prize-banner" id="resPrizeBanner">
-          🎁 恭喜過關！請將本畫面出示給關主領取小禮物！
+      <div class="result-layout">
+        <div class="hero-photo-polaroid" id="heroPolaroid">
+          <div class="polaroid-tape"></div>
+          <div class="hero-photo-stage bg-sky" id="heroPhotoStage">
+            <span class="rarity-corner-pill r-R" id="rarityCornerPill">R 經典</span>
+            <div class="sunburst-rays"></div>
+            <div class="holo-sheen"></div>
+            <div class="hero-svg-host" id="heroSvgHost"></div>
+            <div class="hero-cert-stamp" id="heroStamp">
+              <span>榮譽認證</span>
+              <span style="font-size:15px;">過關！</span>
+            </div>
+          </div>
+
+          <div class="polaroid-footer">
+            <div class="hero-rank-label" id="heroRankLabel">🦆 獨木舟探險鴨</div>
+            <div class="hero-card-slogan" id="heroCardSlogan">安全親水小尖兵，勇敢航向每一片水域！</div>
+            <div class="polaroid-sign" id="heroCardCode">NO.01/12 ｜ 中區（中教大）開放水域運動中心</div>
+          </div>
         </div>
-        <p class="result-tip" id="resTip">
-          記得「叫、叫、伸、拋、划」救溺五步，下水前確實穿好救生衣並扣緊跨下帶，安全親近每一片水域！
-        </p>
-        <div class="result-btns">
-          <button class="big-btn secondary" id="replayBtn">🔄 再挑戰一次</button>
-          <button class="big-btn primary" id="resultHomeBtn">🏠 下一位挑戰者</button>
+
+        <div class="result-info-card">
+          <div class="result-stars" id="resStars">⭐⭐⭐</div>
+          <h2 class="result-title" id="resTitle">恭喜過關！抽中專屬英雄照</h2>
+          <div class="result-score-line" id="resScoreLine">答對 5 / 5 題！</div>
+          <div class="photo-cheer-banner" id="resCheerBanner">
+            📸 恭喜獲得專屬小英雄紀念照！歡迎跟螢幕合照留念！
+          </div>
+          <p class="result-tip" id="resTip">
+            記得「叫、叫、伸、拋、划」救溺五步，下水前確實穿好救生衣並扣緊跨下帶，安全親近每一片水域！
+          </p>
+          <div class="result-btns">
+            <button class="big-btn firework" id="moreFireworkBtn">🎆 再放煙火慶祝</button>
+            <button class="big-btn secondary" id="replayBtn">🔄 再玩抽新卡</button>
+            <button class="big-btn primary" id="resultHomeBtn">🏠 下一位挑戰者</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 彈窗 A：快問快答「本組 5 題完成，是否連闖下一組？」 ==================== -->
+    <!-- ==================== 抽卡開獎過場動畫層 ==================== -->
+    <div class="gacha-overlay hidden" id="gachaOverlay">
+      <div class="gacha-mystery-card" id="gachaMysteryCard">
+        <span>✨</span>
+        <span style="font-size:20px;font-weight:900;color:#14468A;background:#fff;padding:4px 14px;border-radius:999px;">HERO</span>
+      </div>
+      <div class="gacha-text" id="gachaText">✨ 正在召喚你的專屬水域小英雄… ✨</div>
+    </div>
+
+    <!-- ==================== 彈窗 A：快問快答「是否連闖下一組 5 題？」 ==================== -->
     <div class="modal-backdrop hidden" id="quizContinueModal">
       <div class="modal-card">
         <span class="modal-badge green" id="qcBadge">🎉 第 1 輪 5 題闖關成功！</span>
-        <h3 class="modal-title" id="qcTitle">太棒了！已經可以領獎囉！</h3>
-        <p class="modal-sub" id="qcSub">
-          本輪答對 5 / 5 題，目前剩餘血量 ❤️❤️❤️！<br>
-          要見好就收領取獎品，還是繼續挑戰下一組 <strong>5 題全新題目</strong> 衝刺最高分？
-        </p>
+        <h3 class="modal-title" id="qcTitle">太棒了！可以抽取專屬小英雄照囉！</h3>
+        <p class="modal-sub" id="qcSub"></p>
         <div class="result-btns">
-          <button class="big-btn secondary" id="qcFinishBtn">🎁 領獎結算</button>
+          <button class="big-btn primary" id="qcFinishBtn">🎴 立即抽取小英雄紀念照</button>
           <button class="big-btn success" id="qcNextRoundBtn">🔥 繼續挑戰下一組 5 題 ➔</button>
         </div>
       </div>
@@ -1013,27 +1718,404 @@
         </div>
       </div>
     </div>
+
+    <!-- ==================== 彈窗 C：12 款小英雄圖鑑 ==================== -->
+    <div class="modal-backdrop hidden" id="galleryModal">
+      <div class="gallery-modal-card">
+        <div class="gallery-header">
+          <div>
+            <div class="gallery-title">📖 水域小英雄收集圖鑑（今日已解鎖 <span id="galleryModalCount">0</span> / 12 款）</div>
+            <div style="font-size:13px;font-weight:700;color:#4B6B88;margin-top:2px;">
+              R 經典 60%（6款）｜ SR 稀有 28%（3款）｜ SSR 超稀有 12%（3款：5% / 4% / 3%）— 點擊已解鎖卡片可放大合照！
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="tool-pill" id="resetGalleryBtn">🗑️ 重置圖鑑</button>
+            <button class="tool-pill home-btn" id="closeGalleryBtn">✕ 關閉</button>
+          </div>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </div>
   </div>
 
   <script>
     /* ============================================================
-       音效合成引擎（純 Web Audio API，離線零依賴、可一鍵靜音）
+       12 款專屬水域小英雄圖鑑定義（6 款 R + 3 款 SR + 3 款超稀有 SSR）
+       ============================================================ */
+    const HERO_CARDS = [
+      { id: 'r1', code: 'NO.01/12', rarity: 'R', weight: 10, probText: '10%', name: '🛶 獨木舟探險鴨', bg: 'bg-sky', slogan: '裝備齊全、元氣滿滿，準備好勇闖中部最美水岸！', species: 'duck', accessory: 'explorerHat', prop: 'kayak', vestColor: '#DF4637', cape: false, deco: 'clouds' },
+      { id: 'r2', code: 'NO.02/12', rarity: 'R', weight: 10, probText: '10%', name: '🎯 神準拋繩救生鴨', bg: 'bg-teal', slogan: '先抓繩尾、低手精準拋出，岸上救援最可靠！', species: 'duck', accessory: 'rescueCap', prop: 'throwBag', vestColor: '#F47A38', cape: false, deco: 'waves' },
+      { id: 'r3', code: 'NO.03/12', rarity: 'R', weight: 10, probText: '10%', name: '🌅 康橋夕陽划槳鴨', bg: 'bg-sunset', slogan: '在金色夕陽與拱橋倒影下，帥氣享受慢活獨木舟！', species: 'duck', accessory: 'sunglasses', prop: 'kayak', vestColor: '#DF4637', cape: false, deco: 'bridge' },
+      { id: 'r4', code: 'NO.04/12', rarity: 'R', weight: 10, probText: '10%', name: '🦦 葫蘆墩親水小海獺', bg: 'bg-mint', slogan: '穿好救生衣與跨下帶，在水岸開心翻滾最安心！', species: 'otter', accessory: 'leaf', prop: 'paddle', vestColor: '#F47A38', cape: false, deco: 'ripples' },
+      { id: 'r5', code: 'NO.05/12', rarity: 'R', weight: 10, probText: '10%', name: '🐢 防溺口訣小海龜', bg: 'bg-ocean-bubble', slogan: '牢記「叫、叫、伸、拋、划」，保護自己也幫助夥伴！', species: 'turtle', accessory: 'goggles', prop: 'lifebuoy', vestColor: '#FF7B3D', cape: false, deco: 'bubbles' },
+      { id: 'r6', code: 'NO.06/12', rarity: 'R', weight: 10, probText: '10%', name: '🍊 裝備滿分小水豚', bg: 'bg-river', slogan: '水陸鞋、救生衣、哨子一次到位，穩重淡定的親水模範！', species: 'capybara', accessory: 'orange', prop: 'kayak', vestColor: '#DF4637', cape: false, deco: 'grass' },
+      { id: 'sr1', code: 'NO.07/12', rarity: 'SR', weight: 9.34, probText: '9.3%', name: '🌊 乘風破浪衝浪鴨', bg: 'bg-wave', slogan: '降重心、穩控槳，再大的浪花也能華麗駕馭！', species: 'duck', accessory: 'goggles', prop: 'surfKayak', vestColor: '#DF4637', cape: '#FFD15C', deco: 'bigWave' },
+      { id: 'sr2', code: 'NO.08/12', rarity: 'SR', weight: 9.33, probText: '9.3%', name: '🌙 星空夜航探險熊', bg: 'bg-night', slogan: '提著安全星光燈守護水域，是夜空下最暖的領航員！', species: 'bear', accessory: 'starCap', prop: 'lantern', vestColor: '#F47A38', cape: '#38BDF8', deco: 'stars' },
+      { id: 'sr3', code: 'NO.09/12', rarity: 'SR', weight: 9.33, probText: '9.3%', name: '🏅 中教大金牌教練鴨', bg: 'bg-coach', slogan: '專業教練團滿分認證！安全素養與操舟實力雙冠王！', species: 'duck', accessory: 'sunglasses', prop: 'trophy', vestColor: '#DF4637', cape: '#DF4637', deco: 'sparkles' },
+      { id: 'ssr1', code: 'NO.10/12', rarity: 'SSR', weight: 5, probText: '5%', name: '👑 黃金傳說皇冠鴨', bg: 'bg-gold', slogan: '萬丈金光降臨！披上英雄披風的純金獨木舟王者！', species: 'goldenDuck', accessory: 'crown', prop: 'goldKayak', vestColor: '#DF4637', cape: '#DF4637', deco: 'goldAura' },
+      { id: 'ssr2', code: 'NO.11/12', rarity: 'SSR', weight: 4, probText: '4%', name: '🌈 彩虹極光神龍鴨', bg: 'bg-aurora', slogan: '極光與彩虹交織的夢幻奇蹟！身穿海龍斗篷的傳說幸運兒！', species: 'duck', accessory: 'dragonHood', prop: 'rainbowKayak', vestColor: '#06B6D4', cape: '#F472B6', deco: 'rainbow' },
+      { id: 'ssr3', code: 'NO.12/12', rarity: 'SSR', weight: 3, probText: '3%', name: '🌌 幻彩星海全能水神水豚', bg: 'bg-prism', slogan: '3% 極致神運！手握黃金三叉槳、頭頂迷你鴨的水域守護神！', species: 'capybara', accessory: 'haloMiniDuck', prop: 'tridentPaddle', vestColor: '#7C3AED', cape: '#FFD15C', deco: 'prismStars' }
+    ];
+
+    const TRY_AGAIN_CARD = {
+      id: 'try', code: '加油紀念', rarity: 'TRY',
+      name: '🌱 親水見習小勇士', bg: 'bg-sky',
+      slogan: '跨出安全親水的第一步！過關就能抽取 12 款英雄照（含超稀有 SSR）！',
+      species: 'duck', accessory: 'leaf', prop: 'lifebuoy', vestColor: '#F47A38', cape: false, deco: 'clouds'
+    };
+
+    // 依是否 3 顆星與通關輪數（1～6輪上限）取得機率加碼表
+    function getRarityBoostInfo(isThreeStars, round = 1) {
+      if (!isThreeStars) {
+        return {
+          boosted: false, tier: 0,
+          rTotal: 60, srTotal: 28,
+          ssrWeights: { ssr1: 5, ssr2: 4, ssr3: 3 },
+          ssrTotal: 12
+        };
+      }
+      const tier = Math.min(Math.max(1, Number(round) || 1), 6);
+      const table = {
+        1: { rTotal: 45, srTotal: 35, ssrWeights: { ssr1: 8,  ssr2: 7,  ssr3: 5  }, ssrTotal: 20 },
+        2: { rTotal: 36, srTotal: 38, ssrWeights: { ssr1: 10, ssr2: 9,  ssr3: 7  }, ssrTotal: 26 },
+        3: { rTotal: 27, srTotal: 41, ssrWeights: { ssr1: 12, ssr2: 11, ssr3: 9  }, ssrTotal: 32 },
+        4: { rTotal: 18, srTotal: 44, ssrWeights: { ssr1: 14, ssr2: 13, ssr3: 11 }, ssrTotal: 38 },
+        5: { rTotal: 12, srTotal: 44, ssrWeights: { ssr1: 16, ssr2: 15, ssr3: 13 }, ssrTotal: 44 },
+        6: { rTotal: 6,  srTotal: 44, ssrWeights: { ssr1: 18, ssr2: 17, ssr3: 15 }, ssrTotal: 50 }
+      };
+      return { boosted: true, tier, ...table[tier] };
+    }
+
+    function drawRandomHeroCard(isThreeStars = false, round = 1) {
+      const info = getRarityBoostInfo(isThreeStars, round);
+      const weightedCards = HERO_CARDS.map((card) => {
+        let w = card.weight;
+        if (card.rarity === 'R') w = info.rTotal / 6;
+        else if (card.rarity === 'SR') w = info.srTotal / 3;
+        else if (card.rarity === 'SSR') w = info.ssrWeights[card.id] || (info.ssrTotal / 3);
+        return { card, w };
+      });
+
+      const totalWeight = weightedCards.reduce((sum, item) => sum + item.w, 0);
+      let roll = Math.random() * totalWeight;
+      for (const item of weightedCards) {
+        roll -= item.w;
+        if (roll <= 0) return { card: item.card, boostInfo: info };
+      }
+      return { card: HERO_CARDS[0], boostInfo: info };
+    }
+
+    function buildHeroSVG(card) {
+      let bgDeco = '';
+      if (card.deco === 'bridge') {
+        bgDeco = `<path d="M10,152 Q120,104 230,152" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.65"/>
+                  <line x1="50" y1="138" x2="50" y2="158" stroke="#FFFFFF" stroke-width="3" opacity="0.5"/>
+                  <line x1="190" y1="138" x2="190" y2="158" stroke="#FFFFFF" stroke-width="3" opacity="0.5"/>`;
+      } else if (card.deco === 'stars' || card.deco === 'prismStars') {
+        bgDeco = `<circle cx="38" cy="40" r="14" fill="#FEF08A" opacity="0.9"/>
+                  <circle cx="44" cy="36" r="12" fill="${card.deco === 'stars' ? '#0F172A' : '#1E1B4B'}"/>
+                  <path d="M196,34 L199,43 L208,46 L199,49 L196,58 L193,49 L184,46 L193,43 Z" fill="#FEF08A"/>
+                  <path d="M48,96 L50,102 L56,104 L50,106 L48,112 L46,106 L40,104 L46,102 Z" fill="#FFFFFF"/>
+                  <circle cx="176" cy="88" r="3" fill="#FFFFFF"/><circle cx="76" cy="48" r="2.5" fill="#FFFFFF"/>`;
+      } else if (card.deco === 'rainbow') {
+        bgDeco = `<path d="M18,162 A104,104 0 0,1 222,162" fill="none" stroke="#FF6B6B" stroke-width="8" opacity="0.72"/>
+                  <path d="M26,162 A96,96 0 0,1 214,162" fill="none" stroke="#FFD15C" stroke-width="8" opacity="0.75"/>
+                  <path d="M34,162 A88,88 0 0,1 206,162" fill="none" stroke="#4ADE80" stroke-width="8" opacity="0.75"/>
+                  <path d="M42,162 A80,80 0 0,1 198,162" fill="none" stroke="#38BDF8" stroke-width="8" opacity="0.75"/>`;
+      } else if (card.deco === 'goldAura') {
+        bgDeco = `<circle cx="120" cy="95" r="76" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="10 8" opacity="0.78"/>
+                  <path d="M32,48 L36,60 L48,64 L36,68 L32,80 L28,68 L16,64 L28,60 Z" fill="#FFFFFF"/>
+                  <path d="M208,48 L212,60 L224,64 L212,68 L208,80 L204,68 L192,64 L204,60 Z" fill="#FFFFFF"/>`;
+      } else if (card.deco === 'bubbles') {
+        bgDeco = `<circle cx="38" cy="52" r="10" fill="rgba(255,255,255,0.45)" stroke="#fff" stroke-width="2"/>
+                  <circle cx="200" cy="44" r="12" fill="rgba(255,255,255,0.45)" stroke="#fff" stroke-width="2"/>
+                  <circle cx="190" cy="96" r="7" fill="rgba(255,255,255,0.45)" stroke="#fff" stroke-width="2"/>
+                  <circle cx="48" cy="112" r="6" fill="rgba(255,255,255,0.45)" stroke="#fff" stroke-width="2"/>`;
+      } else if (card.deco === 'bigWave') {
+        bgDeco = `<path d="M12,158 Q26,88 76,104 Q52,116 66,142 Q120,130 184,142 Q204,104 228,128 L234,178 L8,178 Z" fill="#0EA5E9" opacity="0.55"/>`;
+      } else {
+        bgDeco = `<path d="M34,54 L37,62 L45,65 L37,68 L34,76 L31,68 L23,65 L31,62 Z" fill="#FFFFFF" opacity="0.85"/>
+                  <path d="M204,48 L207,56 L215,59 L207,62 L204,70 L201,62 L193,59 L201,56 Z" fill="#FFD15C" opacity="0.9"/>`;
+      }
+
+      const capeSvg = card.cape
+        ? `<path class="hero-cape" d="M84,106 Q40,126 28,172 Q88,164 120,156 Q152,164 212,172 Q200,126 156,106 Z" fill="${card.cape}" stroke="#14468A" stroke-width="4" stroke-linejoin="round"/>`
+        : '';
+
+      let headSvg = '';
+      if (card.species === 'duck' || card.species === 'goldenDuck') {
+        const faceColor = card.species === 'goldenDuck' ? '#FFD15C' : '#FFE169';
+        headSvg = `
+          <circle cx="120" cy="78" r="34" fill="${faceColor}" stroke="#14468A" stroke-width="4.2"/>
+          <path d="M101,75 Q107,67 113,75" fill="none" stroke="#14468A" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M127,75 Q133,67 139,75" fill="none" stroke="#14468A" stroke-width="3.8" stroke-linecap="round"/>
+          <ellipse cx="96" cy="83" rx="6" ry="3.6" fill="#FF8DA1" opacity="0.9"/>
+          <ellipse cx="144" cy="83" rx="6" ry="3.6" fill="#FF8DA1" opacity="0.9"/>
+          <ellipse cx="120" cy="85" rx="11" ry="6.2" fill="#FF8C42" stroke="#14468A" stroke-width="3.2"/>
+          <path d="M113,86 Q120,91 127,86" fill="none" stroke="#14468A" stroke-width="2.5" stroke-linecap="round"/>`;
+      } else if (card.species === 'otter') {
+        headSvg = `
+          <circle cx="88" cy="60" r="11" fill="#A47148" stroke="#14468A" stroke-width="3.8"/>
+          <circle cx="152" cy="60" r="11" fill="#A47148" stroke="#14468A" stroke-width="3.8"/>
+          <ellipse cx="120" cy="80" rx="36" ry="31" fill="#B07D56" stroke="#14468A" stroke-width="4.2"/>
+          <ellipse cx="120" cy="88" rx="22" ry="16" fill="#F3DEC9"/>
+          <circle cx="105" cy="74" r="4" fill="#14468A"/>
+          <circle cx="135" cy="74" r="4" fill="#14468A"/>
+          <ellipse cx="97" cy="82" rx="5.5" ry="3.2" fill="#FF8DA1" opacity="0.85"/>
+          <ellipse cx="143" cy="82" rx="5.5" ry="3.2" fill="#FF8DA1" opacity="0.85"/>
+          <ellipse cx="120" cy="81" rx="6" ry="4.2" fill="#3F2A1D"/>
+          <path d="M113,89 Q120,95 127,89" fill="none" stroke="#14468A" stroke-width="2.8" stroke-linecap="round"/>`;
+      } else if (card.species === 'turtle') {
+        headSvg = `
+          <circle cx="120" cy="77" r="33" fill="#8CD867" stroke="#14468A" stroke-width="4.2"/>
+          <circle cx="106" cy="74" r="4.2" fill="#14468A"/>
+          <circle cx="134" cy="74" r="4.2" fill="#14468A"/>
+          <circle cx="104.5" cy="72.5" r="1.4" fill="#fff"/>
+          <circle cx="132.5" cy="72.5" r="1.4" fill="#fff"/>
+          <ellipse cx="97" cy="83" rx="6" ry="3.4" fill="#FF8DA1" opacity="0.85"/>
+          <ellipse cx="143" cy="83" rx="6" ry="3.4" fill="#FF8DA1" opacity="0.85"/>
+          <path d="M111,86 Q120,94 129,86" fill="none" stroke="#14468A" stroke-width="3.2" stroke-linecap="round"/>`;
+      } else if (card.species === 'capybara') {
+        headSvg = `
+          <ellipse cx="89" cy="59" rx="9" ry="11" transform="rotate(-22 89 59)" fill="#A67449" stroke="#14468A" stroke-width="3.6"/>
+          <ellipse cx="151" cy="59" rx="9" ry="11" transform="rotate(22 151 59)" fill="#A67449" stroke="#14468A" stroke-width="3.6"/>
+          <rect x="82" y="50" width="76" height="58" rx="28" fill="#C4905E" stroke="#14468A" stroke-width="4.2"/>
+          <ellipse cx="120" cy="86" rx="18" ry="12" fill="#9E6B40"/>
+          <line x1="100" y1="73" x2="111" y2="73" stroke="#14468A" stroke-width="3.8" stroke-linecap="round"/>
+          <line x1="129" y1="73" x2="140" y2="73" stroke="#14468A" stroke-width="3.8" stroke-linecap="round"/>
+          <ellipse cx="96" cy="82" rx="5.5" ry="3.2" fill="#FF8DA1" opacity="0.85"/>
+          <ellipse cx="144" cy="82" rx="5.5" ry="3.2" fill="#FF8DA1" opacity="0.85"/>
+          <path d="M115,83 L120,87 L125,83 M120,87 L120,92" fill="none" stroke="#14468A" stroke-width="2.8" stroke-linecap="round"/>`;
+      } else if (card.species === 'bear') {
+        headSvg = `
+          <circle cx="88" cy="54" r="13" fill="#475569" stroke="#14468A" stroke-width="3.8"/>
+          <circle cx="152" cy="54" r="13" fill="#475569" stroke="#14468A" stroke-width="3.8"/>
+          <circle cx="120" cy="78" r="35" fill="#475569" stroke="#14468A" stroke-width="4.2"/>
+          <ellipse cx="120" cy="87" rx="17" ry="12" fill="#E2E8F0"/>
+          <circle cx="106" cy="73" r="4" fill="#FFFFFF"/>
+          <circle cx="134" cy="73" r="4" fill="#FFFFFF"/>
+          <circle cx="106" cy="73" r="2" fill="#14468A"/>
+          <circle cx="134" cy="73" r="2" fill="#14468A"/>
+          <ellipse cx="120" cy="82" rx="5.5" ry="3.8" fill="#1E293B"/>
+          <path d="M113,90 Q120,95 127,90" fill="none" stroke="#14468A" stroke-width="2.8" stroke-linecap="round"/>`;
+      }
+
+      let accSvg = '';
+      if (card.accessory === 'explorerHat') {
+        accSvg = `<ellipse cx="120" cy="48" rx="44" ry="9" fill="#D99B58" stroke="#14468A" stroke-width="3.5"/>
+                  <path d="M94,48 C96,24 144,24 146,48 Z" fill="#E6B274" stroke="#14468A" stroke-width="3.5"/>
+                  <rect x="96" y="40" width="48" height="6" fill="#4E8232"/>`;
+      } else if (card.accessory === 'rescueCap') {
+        accSvg = `<path d="M88,52 C92,26 148,26 152,52 Z" fill="#DF4637" stroke="#14468A" stroke-width="3.6"/>
+                  <path d="M128,48 Q162,48 164,55 L118,54 Z" fill="#DF4637" stroke="#14468A" stroke-width="3.2"/>
+                  <circle cx="120" cy="39" r="7" fill="#FFFFFF"/><path d="M120,34 L120,44 M115,39 L125,39" stroke="#DF4637" stroke-width="3"/>`;
+      } else if (card.accessory === 'sunglasses') {
+        accSvg = `<rect x="92" y="66" width="23" height="15" rx="6" fill="#1E293B" stroke="#FFD15C" stroke-width="2.5"/>
+                  <rect x="125" y="66" width="23" height="15" rx="6" fill="#1E293B" stroke="#FFD15C" stroke-width="2.5"/>
+                  <line x1="115" y1="72" x2="125" y2="72" stroke="#FFD15C" stroke-width="3"/>
+                  <line x1="97" y1="70" x2="103" y2="70" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="130" y1="70" x2="136" y2="70" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>`;
+      } else if (card.accessory === 'goggles') {
+        accSvg = `<line x1="86" y1="53" x2="154" y2="53" stroke="#14468A" stroke-width="5"/>
+                  <rect x="93" y="44" width="22" height="16" rx="7" fill="#38BDF8" stroke="#14468A" stroke-width="3"/>
+                  <rect x="125" y="44" width="22" height="16" rx="7" fill="#38BDF8" stroke="#14468A" stroke-width="3"/>
+                  <circle cx="101" cy="50" r="3" fill="#FFFFFF" opacity="0.8"/>
+                  <circle cx="133" cy="50" r="3" fill="#FFFFFF" opacity="0.8"/>`;
+      } else if (card.accessory === 'leaf') {
+        accSvg = `<path d="M120,46 Q116,28 134,26 Q134,44 120,46 Z" fill="#79A637" stroke="#14468A" stroke-width="3"/>`;
+      } else if (card.accessory === 'orange') {
+        accSvg = `<circle cx="120" cy="40" r="13" fill="#FF8C42" stroke="#14468A" stroke-width="3.2"/>
+                  <path d="M120,27 Q128,18 134,24 Q127,29 120,27 Z" fill="#79A637" stroke="#14468A" stroke-width="2.2"/>`;
+      } else if (card.accessory === 'starCap') {
+        accSvg = `<path d="M90,50 L120,16 L150,50 Z" fill="#2563EB" stroke="#14468A" stroke-width="3.6" stroke-linejoin="round"/>
+                  <circle cx="120" cy="16" r="6" fill="#FFD15C" stroke="#14468A" stroke-width="2.5"/>`;
+      } else if (card.accessory === 'crown') {
+        accSvg = `<polygon points="94,48 100,19 113,35 120,13 127,35 140,19 146,48" fill="#FFD15C" stroke="#14468A" stroke-width="3.6" stroke-linejoin="round"/>
+                  <circle cx="120" cy="13" r="4.8" fill="#DF4637" stroke="#14468A" stroke-width="2.2"/>
+                  <circle cx="100" cy="19" r="3.6" fill="#38BDF8" stroke="#14468A" stroke-width="2"/>
+                  <circle cx="140" cy="19" r="3.6" fill="#38BDF8" stroke="#14468A" stroke-width="2"/>`;
+      } else if (card.accessory === 'dragonHood') {
+        accSvg = `<path d="M84,68 C82,30 158,30 156,68 C148,48 92,48 84,68 Z" fill="#4ADE80" stroke="#14468A" stroke-width="3.6"/>
+                  <polygon points="94,40 86,20 106,34" fill="#FFD15C" stroke="#14468A" stroke-width="3" stroke-linejoin="round"/>
+                  <polygon points="146,40 154,20 134,34" fill="#FFD15C" stroke="#14468A" stroke-width="3" stroke-linejoin="round"/>
+                  <circle cx="120" cy="36" r="6" fill="#F472B6" stroke="#14468A" stroke-width="2.5"/>`;
+      } else if (card.accessory === 'haloMiniDuck') {
+        accSvg = `<ellipse cx="120" cy="16" rx="28" ry="6.5" fill="none" stroke="#FFE066" stroke-width="4.5"/>
+                  <circle cx="120" cy="39" r="13" fill="#FFE169" stroke="#14468A" stroke-width="3"/>
+                  <circle cx="115" cy="37" r="2" fill="#14468A"/><circle cx="125" cy="37" r="2" fill="#14468A"/>
+                  <ellipse cx="120" cy="41" rx="4.5" ry="2.6" fill="#FF8C42" stroke="#14468A" stroke-width="1.8"/>`;
+      }
+
+      const vestSvg = `
+        <path d="M85,110 C85,102 96,99 120,99 C144,99 155,102 155,110 L159,146 L81,146 Z" fill="${card.vestColor}" stroke="#14468A" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="86" y="116" width="68" height="6.5" rx="3" fill="#14468A"/>
+        <rect x="84" y="129" width="72" height="6.5" rx="3" fill="#14468A"/>
+        <polygon points="120,108 123.5,117 133,117 125.5,123 128.5,132 120,126.5 111.5,132 114.5,123 107,117 116.5,117" fill="#FFD15C" stroke="#14468A" stroke-width="2.2" stroke-linejoin="round"/>`;
+
+      let propSvg = '';
+      if (card.prop === 'kayak' || card.prop === 'surfKayak' || card.prop === 'goldKayak' || card.prop === 'rainbowKayak') {
+        const boatFill = card.prop === 'goldKayak' ? '#FFD15C' : card.prop === 'rainbowKayak' ? '#38BDF8' : card.prop === 'surfKayak' ? '#F47A38' : '#FF9F1C';
+        const stripe = card.prop === 'rainbowKayak' ? '#F472B6' : '#FFF4D2';
+        propSvg = `
+          <path d="M24,147 Q120,128 216,147 Q202,184 120,186 Q38,184 24,147 Z" fill="${boatFill}" stroke="#14468A" stroke-width="4.2" stroke-linejoin="round"/>
+          <path d="M44,158 Q120,147 196,158" fill="none" stroke="${stripe}" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="40" y1="104" x2="200" y2="156" stroke="#14468A" stroke-width="6.5" stroke-linecap="round"/>
+          <ellipse cx="30" cy="100" rx="20" ry="10" transform="rotate(18 30 100)" fill="#FFD15C" stroke="#14468A" stroke-width="3.6"/>
+          <ellipse cx="210" cy="160" rx="20" ry="10" transform="rotate(18 210 160)" fill="#FFD15C" stroke="#14468A" stroke-width="3.6"/>`;
+      } else if (card.prop === 'throwBag') {
+        propSvg = `
+          <path d="M36,162 Q86,184 152,148" fill="none" stroke="#14468A" stroke-width="8" stroke-linecap="round"/>
+          <path d="M36,162 Q86,184 152,148" fill="none" stroke="#FFD15C" stroke-width="4.5" stroke-linecap="round"/>
+          <rect x="150" y="106" width="32" height="44" rx="12" transform="rotate(16 166 128)" fill="#DF4637" stroke="#14468A" stroke-width="3.8"/>
+          <rect x="154" y="120" width="28" height="9" transform="rotate(16 168 125)" fill="#FFD15C" stroke="#14468A" stroke-width="2.4"/>`;
+      } else if (card.prop === 'lifebuoy') {
+        propSvg = `
+          <ellipse cx="120" cy="156" rx="68" ry="26" fill="#FFFFFF" stroke="#14468A" stroke-width="4.2"/>
+          <rect x="64" y="144" width="22" height="24" rx="5" fill="#DF4637" stroke="#14468A" stroke-width="2.5"/>
+          <rect x="154" y="144" width="22" height="24" rx="5" fill="#DF4637" stroke="#14468A" stroke-width="2.5"/>`;
+      } else if (card.prop === 'paddle') {
+        propSvg = `
+          <line x1="40" y1="114" x2="200" y2="114" stroke="#14468A" stroke-width="7" stroke-linecap="round"/>
+          <ellipse cx="28" cy="114" rx="20" ry="10" fill="#FFD15C" stroke="#14468A" stroke-width="3.6"/>
+          <ellipse cx="212" cy="114" rx="20" ry="10" fill="#FFD15C" stroke="#14468A" stroke-width="3.6"/>`;
+      } else if (card.prop === 'lantern') {
+        propSvg = `
+          <path d="M26,148 Q120,130 214,148 Q200,184 120,186 Q40,184 26,148 Z" fill="#38BDF8" stroke="#14468A" stroke-width="4.2"/>
+          <circle cx="182" cy="112" r="20" fill="#FEF08A" opacity="0.45"/>
+          <rect x="170" y="96" width="24" height="30" rx="8" fill="#FFD15C" stroke="#14468A" stroke-width="3.5"/>
+          <path d="M174,96 Q182,82 190,96" fill="none" stroke="#14468A" stroke-width="3"/>`;
+      } else if (card.prop === 'trophy') {
+        propSvg = `
+          <path d="M158,92 L198,92 L192,126 Q178,138 164,126 Z" fill="#FFD15C" stroke="#14468A" stroke-width="3.6"/>
+          <rect x="172" y="132" width="12" height="14" fill="#FFD15C" stroke="#14468A" stroke-width="3"/>
+          <rect x="160" y="145" width="36" height="10" rx="4" fill="#14468A"/>
+          <circle cx="62" cy="126" r="14" fill="#38BDF8" stroke="#14468A" stroke-width="3.5"/>`;
+      } else if (card.prop === 'tridentPaddle') {
+        propSvg = `
+          <path d="M24,149 Q120,130 216,149 Q202,184 120,186 Q38,184 24,149 Z" fill="#C084FC" stroke="#14468A" stroke-width="4.2"/>
+          <path d="M44,159 Q120,148 196,159" fill="none" stroke="#FFE066" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="184" y1="42" x2="184" y2="164" stroke="#FFD15C" stroke-width="6.5" stroke-linecap="round"/>
+          <line x1="184" y1="42" x2="184" y2="164" stroke="#14468A" stroke-width="2" stroke-linecap="round"/>
+          <path d="M168,54 L168,72 Q184,82 200,72 L200,54" fill="none" stroke="#FFD15C" stroke-width="6" stroke-linecap="round"/>
+          <polygon points="184,26 177,44 191,44" fill="#FFD15C" stroke="#14468A" stroke-width="2.4"/>`;
+      }
+
+      const backShellSvg = card.species === 'turtle'
+        ? `<ellipse cx="120" cy="124" rx="52" ry="30" fill="#4E8232" stroke="#14468A" stroke-width="4"/>`
+        : '';
+      const waveBottom = `<path d="M16,188 Q36,178 56,188 T96,188 T136,188 T176,188 T224,188" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>`;
+      return `<svg viewBox="0 0 240 205">${bgDeco}${capeSvg}${backShellSvg}${vestSvg}${headSvg}${accSvg}${propSvg}${waveBottom}</svg>`;
+    }
+
+    /* ============================================================
+       今日英雄收集圖鑑
+       ============================================================ */
+    const GALLERY_STORAGE_KEY = 'ntcu_water_hero_gallery_v1';
+    const galleryCountEl = document.getElementById('galleryCount');
+    const galleryModalCountEl = document.getElementById('galleryModalCount');
+    const galleryGridEl = document.getElementById('galleryGrid');
+    const galleryModal = document.getElementById('galleryModal');
+
+    function loadUnlockedIds() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(GALLERY_STORAGE_KEY) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function unlockHeroCard(cardId) {
+      const set = new Set(loadUnlockedIds());
+      const isNew = !set.has(cardId);
+      set.add(cardId);
+      const list = Array.from(set);
+      localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(list));
+      galleryCountEl.textContent = list.length;
+      return isNew;
+    }
+
+    function refreshGalleryBadge() {
+      const count = loadUnlockedIds().length;
+      galleryCountEl.textContent = count;
+      galleryModalCountEl.textContent = count;
+    }
+
+    function renderGalleryModal() {
+      const unlocked = new Set(loadUnlockedIds());
+      refreshGalleryBadge();
+      galleryGridEl.innerHTML = '';
+
+      HERO_CARDS.forEach((card) => {
+        const isOpen = unlocked.has(card.id);
+        const div = document.createElement('div');
+        div.className = `g-card g-${card.rarity} ${isOpen ? '' : 'locked'}`;
+        div.innerHTML = `
+          <div class="g-thumb ${isOpen ? card.bg : ''}">
+            ${isOpen ? buildHeroSVG(card) : '<span>?</span>'}
+          </div>
+          <span class="g-tag">${card.rarity === 'SSR' ? '✨ SSR 超稀有' : card.rarity === 'SR' ? '⭐ SR 稀有' : 'R 經典'}</span>
+          <div class="g-name">${isOpen ? card.name : '尚未解鎖 ???'}</div>
+          <div class="g-prob">${card.code} ｜ 出現率 ${card.probText}</div>
+        `;
+        if (isOpen) {
+          div.addEventListener('click', () => {
+            galleryModal.classList.add('hidden');
+            displayResultCard({
+              card,
+              passed: true,
+              isNew: false,
+              title: '📖 圖鑑回顧・水域小英雄',
+              scoreLine: `稀有度：${card.rarity}（出現率 ${card.probText}）`,
+              stars: card.rarity === 'SSR' ? '⭐⭐⭐' : card.rarity === 'SR' ? '⭐⭐☆' : '⭐☆☆',
+              tip: '歡迎直接與這張可愛的小英雄紀念照合照留念，再按「再放煙火」一起慶祝！',
+              skipCounter: true
+            });
+          });
+        }
+        galleryGridEl.appendChild(div);
+      });
+    }
+
+    document.getElementById('openGalleryBtn').addEventListener('click', () => {
+      renderGalleryModal();
+      galleryModal.classList.remove('hidden');
+    });
+    document.getElementById('closeGalleryBtn').addEventListener('click', () => {
+      galleryModal.classList.add('hidden');
+    });
+    document.getElementById('resetGalleryBtn').addEventListener('click', () => {
+      if (confirm('要清除目前解鎖的 12 款英雄圖鑑紀錄嗎？')) {
+        localStorage.setItem(GALLERY_STORAGE_KEY, '[]');
+        renderGalleryModal();
+      }
+    });
+    refreshGalleryBadge();
+
+    /* ============================================================
+       歡樂海洋風背景音樂（BGM）＋ 爆炸煙火／流星音效引擎
        ============================================================ */
     let soundEnabled = true;
+    let bgmEnabled = true;
     let audioCtx = null;
+    let bgmTimer = null;
+    let bgmStep = 0;
 
-    function getAudioCtx() {
-      if (!soundEnabled) return null;
+    function ensureAudioCtx() {
       if (!audioCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (AC) audioCtx = new AC();
       }
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
       return audioCtx;
     }
 
     function playTone(freq, duration = 0.14, type = 'sine', vol = 0.14, delay = 0) {
-      const ctx = getAudioCtx();
+      if (!soundEnabled) return;
+      const ctx = ensureAudioCtx();
       if (!ctx) return;
       const now = ctx.currentTime + delay;
       const osc = ctx.createOscillator();
@@ -1041,13 +2123,73 @@
       osc.type = type;
       osc.frequency.setValueAtTime(freq, now);
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.018);
       gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(now);
       osc.stop(now + duration + 0.02);
     }
+
+    const BGM_MELODY = [
+      523.25, 659.25, 783.99, 659.25, 880.00, 0,      783.99, 659.25,
+      587.33, 659.25, 783.99, 587.33, 523.25, 0,      392.00, 0,
+      523.25, 659.25, 783.99, 1046.5, 880.00, 783.99, 659.25, 587.33,
+      659.25, 783.99, 880.00, 783.99, 523.25, 0,      0,      0
+    ];
+    const BGM_BASS = [
+      261.63, 0, 196.00, 0, 220.00, 0, 196.00, 0,
+      174.61, 0, 196.00, 0, 261.63, 0, 196.00, 0,
+      261.63, 0, 196.00, 0, 174.61, 0, 220.00, 0,
+      196.00, 0, 196.00, 0, 261.63, 0, 196.00, 0
+    ];
+
+    function playBgmNote(freq, dur, type, vol) {
+      if (!bgmEnabled || !freq) return;
+      const ctx = ensureAudioCtx();
+      if (!ctx || ctx.state !== 'running') return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
+
+    function startBgm() {
+      if (!bgmEnabled || bgmTimer) return;
+      ensureAudioCtx();
+      bgmTimer = setInterval(() => {
+        if (!bgmEnabled) return;
+        const mel = BGM_MELODY[bgmStep % BGM_MELODY.length];
+        const bass = BGM_BASS[bgmStep % BGM_BASS.length];
+        if (mel) playBgmNote(mel, 0.2, 'triangle', 0.055);
+        if (bass) playBgmNote(bass, 0.28, 'sine', 0.045);
+        bgmStep = (bgmStep + 1) % BGM_MELODY.length;
+      }, 220);
+    }
+
+    function stopBgm() {
+      if (bgmTimer) {
+        clearInterval(bgmTimer);
+        bgmTimer = null;
+      }
+    }
+
+    function unlockAudioOnFirstTap() {
+      ensureAudioCtx();
+      if (bgmEnabled) startBgm();
+      window.removeEventListener('pointerdown', unlockAudioOnFirstTap);
+      window.removeEventListener('keydown', unlockAudioOnFirstTap);
+    }
+    window.addEventListener('pointerdown', unlockAudioOnFirstTap);
+    window.addEventListener('keydown', unlockAudioOnFirstTap);
 
     function sfxCorrect() {
       playTone(587.33, 0.12, 'triangle', 0.16, 0);
@@ -1066,7 +2208,8 @@
     }
 
     function sfxThrow() {
-      const ctx = getAudioCtx();
+      if (!soundEnabled) return;
+      const ctx = ensureAudioCtx();
       if (!ctx) return;
       const now = ctx.currentTime;
       const osc = ctx.createOscillator();
@@ -1087,223 +2230,525 @@
       playTone(130, 0.2, 'sine', 0.1, 0.08);
     }
 
-    function sfxWin() {
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-        playTone(f, 0.22, 'triangle', 0.16, i * 0.11);
+    function sfxGachaDrumroll() {
+      [392, 440, 493.88, 523.25, 587.33, 659.25, 783.99, 880].forEach((f, i) => {
+        playTone(f, 0.1, 'triangle', 0.12, i * 0.11);
       });
     }
 
-    /* ============================================================
-       32 題水域安全與獨木舟專屬題庫 + 不重複洗牌抽題池
-       ============================================================ */
-    const QUIZ_BANK = [
-      // 一、救溺五步與基本防溺
-      {
-        q: '看到有人在開放水域溺水，正確的「救溺五步」口訣是什麼？',
-        opts: ['叫、叫、伸、拋、划', '跑、跳、游、拉、推', '看、拍、衝、抱、背'],
-        ans: 0,
-        tip: '大聲呼救、呼叫 119、利用延伸物、拋送漂浮物或拋繩袋、划船救援，千萬不要貿然下水！'
-      },
-      {
-        q: '「救溺五步」當中的「叫、叫」，第二個「叫」指的是什麼？',
-        opts: ['叫溺水者自己游回來', '立即撥打 119、118、110 或 112 求救', '叫大家一起跳下水幫忙'],
-        ans: 1,
-        tip: '第一聲叫是向周圍大聲呼救，第二聲叫是馬上打 119/118/110 通知專業救援人員！'
-      },
-      {
-        q: '發現同伴不慎落水，自己會游泳時，應該先怎麼做？',
-        opts: ['馬上脫鞋跳水把人拉回來', '優先在岸上使用延伸物、拋繩袋或漂浮物救援', '自己先游過去抱住對方'],
-        ans: 1,
-        tip: '溺水者驚慌時力氣極大，徒手下水極易造成雙雙溺水，岸上救援永遠最安全！'
-      },
-      {
-        q: '「救溺五步」中的「伸」，適合拿身邊哪一種物品幫忙拉住落水者？',
-        opts: ['竹竿、樹枝、船槳等長條延伸物', '自己的手機充電線', '直接伸手趴在水邊拉人'],
-        ans: 0,
-        tip: '善用竹竿、船槳或綁緊的衣物延伸救援，且自己重心要壓低防被拖下水！'
-      },
-      {
-        q: '去開放水域玩水前，最應該避免下列哪一種危險行為？',
-        opts: ['確認天氣與水文預報', '酒後下水、跳水或進行危險惡作劇', '結伴同行並告知家人去向'],
-        ans: 1,
-        tip: '防溺十招提醒：不可跳水、不可在水中嬉鬧惡作劇，飲酒或疲勞時絕對不要下水！'
-      },
-      {
-        q: '如果要選擇安全的水域戲水或運動，哪一項原則最重要？',
-        opts: ['人越少越隱密的野溪越好', '選擇合法開放、有救生設備與安全警示的場域', '只要水面看起來平靜就可以下水'],
-        ans: 1,
-        tip: '表面平靜的水域底下可能藏有暗流或深潭，一定要選合法安全且有救援規劃的場域！'
-      },
+    function sfxWinFanfare(isSSR = false) {
+      const notes = isSSR
+        ? [523.25, 659.25, 783.99, 1046.5, 1318.5, 1046.5, 1567.98]
+        : [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+      const times = isSSR
+        ? [0, 0.09, 0.18, 0.28, 0.4, 0.54, 0.66]
+        : [0, 0.1, 0.2, 0.32, 0.48, 0.6];
+      notes.forEach((f, i) => playTone(f, i === notes.length - 1 ? 0.48 : 0.18, 'triangle', 0.18, times[i]));
+    }
 
-      // 二、救生衣穿戴與裝備檢查
-      {
-        q: '穿好救生衣後，怎麼快速檢查尺寸與鬆緊度是否合格？',
-        opts: ['只要拉鍊拉起來就好', '往上用力拉肩部，救生衣不會滑過下巴', '越寬鬆越舒服越好'],
-        ans: 1,
-        tip: '所有扣環（含跨下帶）扣緊後，往上提拉肩膀不超過下巴，落水才不會滑脫喔！'
-      },
-      {
-        q: '穿救生衣時，「跨下帶（大腿固定帶）」可以嫌麻煩不扣嗎？',
-        opts: ['可以，浮力夠就好', '不行！落水時沒扣會整件上浮卡住脖子甚至脫落', '只有小朋友才需要扣'],
-        ans: 1,
-        tip: '水的浮力會把救生衣往上頂，大人小孩都一定要扣好跨下帶才是真保命！'
-      },
-      {
-        q: '到開放水域體驗獨木舟時，腳上穿哪一種鞋最適合？',
-        opts: ['包覆式水陸兩用鞋（防滑膠鞋）', '夾腳拖鞋或赤腳', '厚重皮鞋'],
-        ans: 0,
-        tip: '包覆式水陸兩用鞋防滑又不怕滑落，上下岸更能保護腳底不被石頭或貝殼割傷！'
-      },
-      {
-        q: '許多救生衣胸前都會附一個「哨子」，它的正確用途是什麼？',
-        opts: ['划船無聊時吹著好玩', '落水或遇到緊急狀況時吹響求救，聲音比喊叫傳更遠', '用來驅趕水面小魚'],
-        ans: 1,
-        tip: '在水上大喊很快會沒力氣，吹響救生哨（特別是無珠防進水哨）最省力又能吸引救援注意！'
-      },
-      {
-        q: '會游泳的人在開放水域划獨木舟時，還需要全程穿救生衣嗎？',
-        opts: ['需要！開放水域狀況多變，全程穿救生衣才安全', '不用，會游泳就不怕溺水', '只要把救生衣放在船上當坐墊就好'],
-        ans: 0,
-        tip: '抽筋、撞擊或體力透支都可能發生在會游泳的人身上，救生衣一定要「穿在身上」才有用！'
-      },
-      {
-        q: '下水活動時，建議穿著什麼材質的衣物最合適？',
-        opts: ['厚重牛仔褲與純棉帽 T', '快乾排汗的防磨衣或輕便運動衣', '寬鬆長裙'],
-        ans: 1,
-        tip: '棉質與牛仔布吸水後會變非常重、拖累行動也容易失溫，快乾材質最安全舒適！'
-      },
+    // 爆炸煙火專屬音效（低頻悶響＋高頻噼啪星光）
+    function sfxFireworkBoom(isBig = false) {
+      if (!soundEnabled) return;
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
 
-      // 三、拋繩袋救援技巧
-      {
-        q: '使用「救生拋繩袋」救援時，拋出去前最重要的一個動作是？',
-        opts: ['閉上眼睛用力甩', '先抓緊或踩住繩子尾端，避免整條飛出去', '把繩子全部先抽出來打結'],
-        ans: 1,
-        tip: '先抓緊或踩住繩尾，低手把袋子拋出去，才能順利把落水者拉回岸邊！'
-      },
-      {
-        q: '拋出救生拋繩袋時，應該瞄準落水者的哪個位置最安全有效？',
-        opts: ['直接砸向落水者頭頂', '落水者身後或側上方，讓繩子落到他手邊', '往反方向丟'],
-        ans: 1,
-        tip: '拋過側上方或身後一點點，讓亮色浮水繩橫過他面前，最容易抓住又不會砸傷人！'
-      },
-      {
-        q: '拋繩袋裡面的救生繩通常設計成亮黃色或亮橘色，而且具有什麼特性？',
-        opts: ['會沉到水底比較穩', '可以漂浮在水面上，方便落水者看見並抓握', '遇水會自動溶解'],
-        ans: 1,
-        tip: '救生拋繩袋採用「浮水繩」設計，能浮在水面不被水底石頭勾住，也方便落水者抓取！'
-      },
-      {
-        q: '在岸上拉回抓緊拋繩的落水者時，救援者的身體姿勢應該如何？',
-        opts: ['筆直站在最水邊用力往後扯', '壓低重心、雙腳前後微蹲穩固站姿，平穩往岸邊拉回', '把繩子綁在自己腰上轉身就跑'],
-        ans: 1,
-        tip: '切記不要把繩子死綁在自己身上，壓低重心穩健拉繩才能確保雙方安全！'
-      },
-      {
-        q: '如果第一次拋繩沒拋準、繩子已經全部拉出袋外，想馬上補拋第二次該怎麼做？',
-        opts: ['把濕繩子慢慢塞回袋子裡再丟', '將繩子大致收成圈狀拿在手中，直接再次拋出或由隊友接手', '直接放棄離開'],
-        ans: 1,
-        tip: '危急時刻不需急著塞回袋內，快速盤收成束就能再次拋出爭取黃金救援時間！'
-      },
+      // 低音爆破衝擊
+      const boomOsc = ctx.createOscillator();
+      const boomGain = ctx.createGain();
+      boomOsc.type = 'sine';
+      boomOsc.frequency.setValueAtTime(isBig ? 140 : 170, now);
+      boomOsc.frequency.exponentialRampToValueAtTime(36, now + (isBig ? 0.32 : 0.22));
+      boomGain.gain.setValueAtTime(isBig ? 0.2 : 0.14, now);
+      boomGain.gain.exponentialRampToValueAtTime(0.001, now + (isBig ? 0.34 : 0.24));
+      boomOsc.connect(boomGain);
+      boomGain.connect(ctx.destination);
+      boomOsc.start(now);
+      boomOsc.stop(now + 0.36);
 
-      // 四、獨木舟操作與翻船應變
-      {
-        q: '划獨木舟時如果感覺船身劇烈搖晃快翻船，第一個反應應該是什麼？',
-        opts: ['趕快站起來跳船', '保持冷靜、降低身體重心，用槳面輕拍水面平衡', '把船槳丟進水裡'],
-        ans: 1,
-        tip: '「頭低腰軟降重心」是獨木舟穩船秘訣，千萬不要急著站起來喔！'
-      },
-      {
-        q: '在碼頭或岸邊上下獨木舟時，哪一種做法最不容易翻船？',
-        opts: ['一腳直接踩在船邊緣跳上去', '壓低身體重心，手扶船緣、腳先踩向船身正中央再坐下', '請同學從後面幫忙推下水'],
-        ans: 1,
-        tip: '踩在「船身中軸線」並壓低重心，才不會讓船體單側受力而瞬間翻覆！'
-      },
-      {
-        q: '使用雙頭獨木舟槳划行時，雙手握槳的適當寬度怎麼抓最省力？',
-        opts: ['兩手緊靠在一起抓在正中間', '將槳放頭頂，雙手握槳使手肘呈約 90 度直角', '兩手抓在最兩端的槳葉上'],
-        ans: 1,
-        tip: '頭頂 90 度測距法是教練最常用的握槳小撇步，划起來省力又好控制方向！'
-      },
-      {
-        q: '划雙人獨木舟時，通常是由哪一位負責主要控制方向？',
-        opts: ['前座負責節奏、後座負責舵向控制與配合', '兩個人各划各的不用溝通', '把船槳插在水底當煞車'],
-        ans: 0,
-        tip: '前座穩定划槳節奏、後座負責修正方向並互相口令配合，船就能又快又直！'
-      },
-      {
-        q: '划獨木舟前進時，想讓船頭「往右轉」，最基本的方法是？',
-        opts: ['只在船的「左側」向前划大弧度（掃槳）', '只在船的「右側」用力往前划', '兩個人同時往右邊傾斜'],
-        ans: 0,
-        tip: '划左邊船就會往右轉、划右邊船就會往左轉，搭配反向煞車槳轉彎更俐落！'
-      },
-      {
-        q: '萬一划獨木舟不小心翻船落水了，離開船身後應該先做什麼？',
-        opts: ['不管船跟槳，自己趕快往遠方游', '確認呼吸安全、抓緊船身或槳（船本身是大浮具），聽從教練引導復位', '潛到船底把東西撿完'],
-        ans: 1,
-        tip: '獨木舟本身具有極佳浮力，冷靜抓好船與槳並與教練配合，最安全也不會流失裝備！'
-      },
-
-      // 五、開放水域環境、天氣與自救
-      {
-        q: '萬一穿著救生衣不小心落水等待救援，怎麼做最能保存體力？',
-        opts: ['拼命拍打水面大喊', '採縮腳抱膝（防失溫姿勢）或仰漂保持呼吸暢通', '在水中把救生衣脫掉'],
-        ans: 1,
-        tip: '穿著救生衣時保持冷靜仰漂或抱膝縮腳減少熱量流失，就能撐到救援到來！'
-      },
-      {
-        q: '在海邊戲水如果不小心被「離岸流」往外海帶走，正確的自救做法是？',
-        opts: ['拼命逆流直線游回沙灘', '保持冷靜，先往「平行海岸」的方向游離離岸流，再斜游回岸', '原地往下潛水'],
-        ans: 1,
-        tip: '離岸流很窄但流速快，逆流硬游會耗盡體力，平行海岸橫游就能輕鬆脫困！'
-      },
-      {
-        q: '在溪流或河岸活動時，發現上游烏雲密布、溪水突然變濁或夾帶枯枝，代表什麼？',
-        opts: ['水變涼快了可以繼續玩', '可能是山洪暴發前兆，應立刻撤離水域前往高處', '代表魚群來了'],
-        ans: 1,
-        tip: '「看天色、看水色」非常重要！溪水混濁、水位突漲或聞到泥土味，必須秒撤到高處！'
-      },
-      {
-        q: '下水前充分「暖身運動」的主要好處是什麼？',
-        opts: ['只是為了拍照好看', '幫助肌肉與關節適應水溫，大幅降低水中抽筋與拉傷風險', '暖身完就可以不用穿救生衣'],
-        ans: 1,
-        tip: '下水前先暖身並用水拍濕手腳胸口適應水溫，能有效預防抽筋！'
-      },
-      {
-        q: '在水中萬一突然「小腿抽筋」，哪一種處理方式最正確？',
-        opts: ['驚慌掙扎並大口吸氣', '保持冷靜浮在水面，將抽筋腳的腳尖往身體方向輕拉伸展並呼救', '立刻潛入水底按摩'],
-        ans: 1,
-        tip: '抽筋時千萬別慌，利用救生衣浮力或水母漂／仰漂，輕扳腳尖伸展小腿並向旁人求助！'
-      },
-      {
-        q: '如果遇到閃電打雷或發布海上／陸上颱風警報，應該怎麼處理開放水域活動？',
-        opts: ['雷聲還很遠，再划 10 分鐘沒關係', '立即停止所有水域活動並遠離水岸，前往安全室內避險', '只要穿上雨衣就能繼續下水'],
-        ans: 1,
-        tip: '水面空曠極易導電，聽到雷聲或遇惡劣天氣，應果斷中止活動並撤離至安全遮蔽處！'
-      },
-
-      // 六、中區（中教大）開放水域特色知識
-      {
-        q: '中區（國立臺中教育大學）開放水域運動中心最主要的兩大獨木舟示範基地是？',
-        opts: ['康橋水岸公園與葫蘆墩親水公園', '淡水河畔與基隆港', '高雄愛河與蓮池潭'],
-        ans: 0,
-        tip: '臺中康橋水岸公園與葫蘆墩親水公園都是中部超棒的獨木舟親水推廣基地！'
-      },
-      {
-        q: '中區開放水域運動中心攜手哪兩個在地專業團隊，共同把關教學與救生安全？',
-        opts: ['臺中市輕艇委員會與水中運動協會中區教練團', '夜市攤商協會與登山社', '自行車車隊與路跑協會'],
-        ans: 0,
-        tip: '由中教大結合輕艇委員會與水中運動協會教練團，打造安全與專業並重的在地協作網！'
-      },
-      {
-        q: '下水體驗開放水域活動前，哪一項做法最正確？',
-        opts: ['直接搶船下水比較好玩', '聽從專業教練團安全講解、確認水況並穿妥裝備', '只聽同學說不用聽教練講解'],
-        ans: 1,
-        tip: '每次活動前的安全講解、拋繩與陸上操舟練習，都是開心玩水又平安回家的關鍵！'
+      // 爆裂噪訊火花聲
+      const bufSize = Math.floor(ctx.sampleRate * (isBig ? 0.36 : 0.24));
+      const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufSize, 1.8);
       }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1400 + Math.random() * 800, now);
+      const nGain = ctx.createGain();
+      nGain.gain.setValueAtTime(isBig ? 0.16 : 0.11, now);
+      nGain.gain.exponentialRampToValueAtTime(0.001, now + (isBig ? 0.36 : 0.24));
+      noise.connect(filter);
+      filter.connect(nGain);
+      nGain.connect(ctx.destination);
+      noise.start(now);
+
+      // 閃亮星塵叮咚
+      playTone(980 + Math.random() * 520, 0.12, 'triangle', 0.08, 0.05);
+      if (isBig) playTone(1380 + Math.random() * 480, 0.14, 'sine', 0.07, 0.12);
+    }
+
+    function sfxMeteorWhoosh() {
+      if (!soundEnabled) return;
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(1450, now);
+      osc.frequency.exponentialRampToValueAtTime(520, now + 0.28);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.32);
+    }
+
+    /* ============================================================
+       全螢幕超爆炸煙火 ＋ 長尾流星雨粒子引擎
+       ============================================================ */
+    const celebCanvas = document.getElementById('celebrationCanvas');
+    const cctx = celebCanvas.getContext('2d');
+    let celebRockets = [];
+    let celebSparks = [];
+    let celebShockwaves = [];
+    let celebMeteors = [];
+    let celebConfetti = [];
+    let celebRaf = null;
+    let celebAutoTimer = null;
+
+    function resizeCelebCanvas() {
+      celebCanvas.width = window.innerWidth;
+      celebCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCelebCanvas);
+    resizeCelebCanvas();
+
+    const FW_PALETTES = [
+      ['#FFF6B7', '#FFD15C', '#FF7B3D', '#DF4637'],
+      ['#E0F7FF', '#38BDF8', '#6366F1', '#C084FC'],
+      ['#FFF1F2', '#FF6B9D', '#FFD15C', '#F43F5E'],
+      ['#ECFCCB', '#4ADE80', '#2DD4BF', '#FFD15C'],
+      ['#FFFFFF', '#FFE066', '#FF6B6B', '#38BDF8', '#C084FC']
     ];
 
-    const DECK_STORAGE_KEY = 'ntcu_water_quiz_deck_v2';
-    const deckStatusPill = document.getElementById('deckStatusPill');
+    // 1. 升空火箭煙火（拖著發光尾巴升空後在目標點大爆炸）
+    function launchRocketFirework(targetX, targetY, isBig = false) {
+      const startX = targetX + (Math.random() - 0.5) * 140;
+      const startY = celebCanvas.height + 15;
+      const travelTime = 0.42 + Math.random() * 0.2;
+      const palette = FW_PALETTES[Math.floor(Math.random() * FW_PALETTES.length)];
+      celebRockets.push({
+        x: startX,
+        y: startY,
+        vx: (targetX - startX) / travelTime,
+        vy: (targetY - startY) / travelTime,
+        targetY,
+        isBig,
+        color: palette[0],
+        palette,
+        trail: []
+      });
+      ensureCelebLoop();
+    }
+
+    // 2. 高空爆炸（衝擊波光圈＋核心閃光＋雙層長尾流星火花）
+    function launchFireworkBurst(x, y, count = 64, isBig = false, forcedPalette = null) {
+      const palette = forcedPalette || FW_PALETTES[Math.floor(Math.random() * FW_PALETTES.length)];
+
+      // 爆炸衝擊波與核心亮光
+      celebShockwaves.push({
+        x, y,
+        r: 10,
+        maxR: isBig ? 175 : 115,
+        color: palette[1],
+        life: 0.42,
+        maxLife: 0.42
+      });
+
+      // 外層高速長尾爆炸火花（像流星般拖尾綻放）
+      const outerCount = isBig ? Math.max(count, 84) : count;
+      for (let i = 0; i < outerCount; i++) {
+        const angle = (Math.PI * 2 * i) / outerCount + (Math.random() - 0.5) * 0.14;
+        const speed = (isBig ? 240 : 175) + Math.random() * (isBig ? 340 : 230);
+        const col = palette[Math.floor(Math.random() * palette.length)];
+        celebSparks.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 30,
+          drag: 0.962,
+          gravity: 210,
+          size: (isBig ? 3.8 : 3.0) + Math.random() * 2.2,
+          color: col,
+          twinkle: Math.random() < 0.65,
+          trail: [{ x, y }],
+          maxTrail: isBig ? 12 : 9,
+          life: 1.05 + Math.random() * 0.65,
+          maxLife: 1.7
+        });
+      }
+
+      // 內層高亮度金白星爆核心
+      const innerCount = isBig ? 28 : 16;
+      for (let i = 0; i < innerCount; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 75 + Math.random() * 145;
+        celebSparks.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          drag: 0.94,
+          gravity: 130,
+          size: 3.4 + Math.random() * 2,
+          color: '#FFFFFF',
+          twinkle: true,
+          trail: [{ x, y }],
+          maxTrail: 7,
+          life: 0.65 + Math.random() * 0.35,
+          maxLife: 1.0
+        });
+      }
+
+      sfxFireworkBoom(isBig);
+      ensureCelebLoop();
+    }
+
+    // 3. 劃破天際的長尾流星雨
+    function launchShootingStar() {
+      const fromLeft = Math.random() < 0.55;
+      const startX = fromLeft ? -40 + Math.random() * (celebCanvas.width * 0.45) : celebCanvas.width * 0.55 + Math.random() * (celebCanvas.width * 0.45);
+      const startY = -20 + Math.random() * (celebCanvas.height * 0.25);
+      const speed = 780 + Math.random() * 380;
+      const angle = fromLeft ? (0.34 + Math.random() * 0.24) : (Math.PI - 0.34 - Math.random() * 0.24);
+      const colors = ['#FFF9C4', '#FFD15C', '#7DD3FC', '#F9A8D4', '#FFFFFF'];
+      celebMeteors.push({
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        size: 4.2 + Math.random() * 2.2,
+        trail: [{ x: startX, y: startY }],
+        maxTrail: 20,
+        life: 0.95 + Math.random() * 0.45,
+        maxLife: 1.4
+      });
+      sfxMeteorWhoosh();
+      ensureCelebLoop();
+    }
+
+    // 4. 繽紛彩帶雨
+    function launchConfettiShower(count = 55) {
+      const colors = ['#FFD15C', '#DF4637', '#32B8D4', '#79A637', '#FF8DA1', '#FFFFFF', '#F47A38', '#C084FC'];
+      for (let i = 0; i < count; i++) {
+        celebConfetti.push({
+          x: Math.random() * celebCanvas.width,
+          y: -15 - Math.random() * 140,
+          vx: (Math.random() - 0.5) * 130,
+          vy: 100 + Math.random() * 170,
+          size: 6 + Math.random() * 5.5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 10,
+          life: 2.3 + Math.random() * 1.2
+        });
+      }
+      ensureCelebLoop();
+    }
+
+    function startVictoryCelebration(isSSR = false) {
+      stopVictoryCelebration();
+      launchConfettiShower(isSSR ? 110 : 60);
+      // 立刻引爆第一波大煙火＋流星雨
+      launchFireworkBurst(celebCanvas.width * 0.24, celebCanvas.height * 0.26, 76, true);
+      launchShootingStar();
+      setTimeout(() => {
+        launchFireworkBurst(celebCanvas.width * 0.76, celebCanvas.height * 0.24, 78, true);
+        launchShootingStar();
+      }, 240);
+      setTimeout(() => {
+        launchRocketFirework(celebCanvas.width * 0.5, celebCanvas.height * 0.18, true);
+      }, 480);
+
+      celebAutoTimer = setInterval(() => {
+        const fx = celebCanvas.width * (0.16 + Math.random() * 0.68);
+        const fy = celebCanvas.height * (0.14 + Math.random() * 0.34);
+        launchRocketFirework(fx, fy, isSSR || Math.random() < 0.55);
+        if (Math.random() < (isSSR ? 0.85 : 0.58)) {
+          setTimeout(launchShootingStar, 260);
+        }
+      }, isSSR ? 1050 : 1450);
+    }
+
+    function stopVictoryCelebration() {
+      if (celebAutoTimer) {
+        clearInterval(celebAutoTimer);
+        celebAutoTimer = null;
+      }
+    }
+
+    function drawFourPointStar(c, x, y, r, color) {
+      c.save();
+      c.fillStyle = color;
+      c.beginPath();
+      c.moveTo(x, y - r);
+      c.quadraticCurveTo(x, y, x + r, y);
+      c.quadraticCurveTo(x, y, x, y + r);
+      c.quadraticCurveTo(x, y, x - r, y);
+      c.quadraticCurveTo(x, y, x, y - r);
+      c.fill();
+      c.restore();
+    }
+
+    function ensureCelebLoop() {
+      if (celebRaf) return;
+      let prev = performance.now();
+      function step(ts) {
+        const dt = Math.min((ts - prev) / 1000, 0.05);
+        prev = ts;
+        cctx.clearRect(0, 0, celebCanvas.width, celebCanvas.height);
+
+        // 1. 更新並繪製升空火箭
+        celebRockets = celebRockets.filter((rk) => {
+          rk.x += rk.vx * dt;
+          rk.y += rk.vy * dt;
+          rk.trail.push({ x: rk.x, y: rk.y });
+          if (rk.trail.length > 12) rk.trail.shift();
+
+          // 繪製流星般漸淡尾跡
+          for (let i = 1; i < rk.trail.length; i++) {
+            const ratio = i / rk.trail.length;
+            cctx.save();
+            cctx.strokeStyle = rk.color;
+            cctx.globalAlpha = ratio * 0.85;
+            cctx.lineWidth = ratio * 4.5;
+            cctx.lineCap = 'round';
+            cctx.beginPath();
+            cctx.moveTo(rk.trail[i - 1].x, rk.trail[i - 1].y);
+            cctx.lineTo(rk.trail[i].x, rk.trail[i].y);
+            cctx.stroke();
+            cctx.restore();
+          }
+          drawFourPointStar(cctx, rk.x, rk.y, 7, '#FFFFFF');
+
+          if (rk.y <= rk.targetY) {
+            launchFireworkBurst(rk.x, rk.y, rk.isBig ? 88 : 60, rk.isBig, rk.palette);
+            return false;
+          }
+          return true;
+        });
+
+        // 2. 更新並繪製爆炸衝擊波與核心閃光
+        celebShockwaves = celebShockwaves.filter((sw) => {
+          sw.life -= dt;
+          if (sw.life <= 0) return false;
+          const progress = 1 - sw.life / sw.maxLife;
+          const currR = sw.r + (sw.maxR - sw.r) * (1 - Math.pow(1 - progress, 3));
+          const alpha = 1 - progress;
+
+          cctx.save();
+          // 核心閃光
+          if (progress < 0.45) {
+            const flashAlpha = (1 - progress / 0.45) * 0.75;
+            const grad = cctx.createRadialGradient(sw.x, sw.y, 2, sw.x, sw.y, sw.maxR * 0.65);
+            grad.addColorStop(0, `rgba(255,255,255,${flashAlpha})`);
+            grad.addColorStop(0.45, sw.color);
+            grad.addColorStop(1, 'rgba(255,255,255,0)');
+            cctx.globalAlpha = flashAlpha;
+            cctx.fillStyle = grad;
+            cctx.beginPath();
+            cctx.arc(sw.x, sw.y, sw.maxR * 0.65, 0, Math.PI * 2);
+            cctx.fill();
+          }
+          // 擴散衝擊光圈
+          cctx.globalAlpha = alpha * 0.85;
+          cctx.strokeStyle = '#FFFFFF';
+          cctx.lineWidth = 4 * alpha + 1;
+          cctx.beginPath();
+          cctx.arc(sw.x, sw.y, currR, 0, Math.PI * 2);
+          cctx.stroke();
+          cctx.restore();
+          return true;
+        });
+
+        // 3. 更新並繪製長尾爆炸煙火火花
+        celebSparks = celebSparks.filter((sp) => {
+          sp.vx *= Math.pow(sp.drag, dt * 60);
+          sp.vy *= Math.pow(sp.drag, dt * 60);
+          sp.vy += sp.gravity * dt;
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.life -= dt;
+          if (sp.life <= 0) return false;
+
+          sp.trail.push({ x: sp.x, y: sp.y });
+          if (sp.trail.length > sp.maxTrail) sp.trail.shift();
+
+          const lifeRatio = Math.min(1, sp.life / (sp.maxLife * 0.55));
+          const flicker = sp.twinkle && sp.life < 0.55 ? (Math.sin(ts * 0.045 + sp.x) > -0.2 ? 1 : 0.25) : 1;
+          const alpha = lifeRatio * flicker;
+
+          // 流星感漸粗亮尾
+          if (sp.trail.length >= 2) {
+            cctx.save();
+            cctx.lineCap = 'round';
+            for (let i = 1; i < sp.trail.length; i++) {
+              const segRatio = i / sp.trail.length;
+              cctx.globalAlpha = alpha * segRatio * 0.88;
+              cctx.strokeStyle = i === sp.trail.length - 1 ? '#FFFFFF' : sp.color;
+              cctx.lineWidth = Math.max(1, sp.size * segRatio * 1.15);
+              cctx.beginPath();
+              cctx.moveTo(sp.trail[i - 1].x, sp.trail[i - 1].y);
+              cctx.lineTo(sp.trail[i].x, sp.trail[i].y);
+              cctx.stroke();
+            }
+            cctx.restore();
+          }
+
+          // 火花亮點核心
+          cctx.save();
+          cctx.globalAlpha = alpha;
+          cctx.shadowColor = sp.color;
+          cctx.shadowBlur = 10;
+          cctx.fillStyle = '#FFFFFF';
+          cctx.beginPath();
+          cctx.arc(sp.x, sp.y, sp.size * 0.65, 0, Math.PI * 2);
+          cctx.fill();
+          cctx.restore();
+          return true;
+        });
+
+        // 4. 更新並繪製斜向劃過的長尾流星
+        celebMeteors = celebMeteors.filter((m) => {
+          m.x += m.vx * dt;
+          m.y += m.vy * dt;
+          m.life -= dt;
+          if (m.life <= 0) return false;
+
+          m.trail.push({ x: m.x, y: m.y });
+          if (m.trail.length > m.maxTrail) m.trail.shift();
+
+          // 沿途灑落小星塵
+          if (Math.random() < 0.55) {
+            celebSparks.push({
+              x: m.x + (Math.random() - 0.5) * 6,
+              y: m.y + (Math.random() - 0.5) * 6,
+              vx: (Math.random() - 0.5) * 45,
+              vy: 20 + Math.random() * 45,
+              drag: 0.96,
+              gravity: 90,
+              size: 2 + Math.random() * 1.6,
+              color: m.color,
+              twinkle: true,
+              trail: [{ x: m.x, y: m.y }],
+              maxTrail: 4,
+              life: 0.35 + Math.random() * 0.25,
+              maxLife: 0.6
+            });
+          }
+
+          const alpha = Math.min(1, m.life * 2);
+          if (m.trail.length >= 2) {
+            cctx.save();
+            cctx.lineCap = 'round';
+            cctx.shadowColor = m.color;
+            cctx.shadowBlur = 14;
+            for (let i = 1; i < m.trail.length; i++) {
+              const r = i / m.trail.length;
+              cctx.globalAlpha = alpha * r * r * 0.95;
+              cctx.strokeStyle = i > m.trail.length - 4 ? '#FFFFFF' : m.color;
+              cctx.lineWidth = r * m.size * 1.7;
+              cctx.beginPath();
+              cctx.moveTo(m.trail[i - 1].x, m.trail[i - 1].y);
+              cctx.lineTo(m.trail[i].x, m.trail[i].y);
+              cctx.stroke();
+            }
+            cctx.restore();
+          }
+
+          cctx.save();
+          cctx.globalAlpha = alpha;
+          cctx.shadowColor = m.color;
+          cctx.shadowBlur = 18;
+          drawFourPointStar(cctx, m.x, m.y, m.size * 2.4, '#FFFFFF');
+          cctx.restore();
+          return true;
+        });
+
+        // 5. 更新並繪製飄落彩帶
+        celebConfetti = celebConfetti.filter((p) => {
+          p.x += p.vx * dt;
+          p.vy += 170 * dt;
+          p.y += p.vy * dt;
+          p.vx *= 0.99;
+          p.rot += p.vrot * dt;
+          p.life -= dt;
+          if (p.life <= 0) return false;
+
+          cctx.save();
+          cctx.globalAlpha = Math.min(1, p.life * 1.3);
+          cctx.translate(p.x, p.y);
+          cctx.rotate(p.rot);
+          cctx.fillStyle = p.color;
+          cctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.62);
+          cctx.restore();
+          return true;
+        });
+
+        if (celebRockets.length || celebSparks.length || celebShockwaves.length || celebMeteors.length || celebConfetti.length) {
+          celebRaf = requestAnimationFrame(step);
+        } else {
+          cctx.clearRect(0, 0, celebCanvas.width, celebCanvas.height);
+          celebRaf = null;
+        }
+      }
+      celebRaf = requestAnimationFrame(step);
+    }
+
+    /* ============================================================
+       32 題水域安全與獨木舟專屬題庫 + 不重複抽題 + 選項隨機洗牌（A/B/C 均勻分布）
+       ============================================================ */
+    const QUIZ_BANK = [
+      { q: '看到有人在開放水域溺水，正確的「救溺五步」口訣是什麼？', opts: ['叫、叫、伸、拋、划', '跑、跳、游、拉、推', '看、拍、衝、抱、背'], ans: 0, tip: '大聲呼救、呼叫 119、利用延伸物、拋送漂浮物或拋繩袋、划船救援，千萬不要貿然下水！' },
+      { q: '「救溺五步」當中的「叫、叫」，第二個「叫」指的是什麼？', opts: ['叫溺水者自己游回來', '立即撥打 119、118、110 或 112 求救', '叫大家一起跳下水幫忙'], ans: 1, tip: '第一聲叫是向周圍大聲呼救，第二聲叫是馬上打 119/118/110 通知專業救援人員！' },
+      { q: '發現同伴不慎落水，自己會游泳時，應該先怎麼做？', opts: ['馬上脫鞋跳水把人拉回來', '優先在岸上使用延伸物、拋繩袋或漂浮物救援', '自己先游過去抱住對方'], ans: 1, tip: '溺水者驚慌時力氣極大，徒手下水極易造成雙雙溺水，岸上救援永遠最安全！' },
+      { q: '「救溺五步」中的「伸」，適合拿身邊哪一種物品幫忙拉住落水者？', opts: ['竹竿、樹枝、船槳等長條延伸物', '自己的手機充電線', '直接伸手趴在水邊拉人'], ans: 0, tip: '善用竹竿、船槳或綁緊的衣物延伸救援，且自己重心要壓低防被拖下水！' },
+      { q: '去開放水域玩水前，最應該避免下列哪一種危險行為？', opts: ['確認天氣與水文預報', '酒後下水、跳水或進行危險惡作劇', '結伴同行並告知家人去向'], ans: 1, tip: '防溺十招提醒：不可跳水、不可在水中嬉鬧惡作劇，飲酒或疲勞時絕對不要下水！' },
+      { q: '如果要選擇安全的水域戲水或運動，哪一項原則最重要？', opts: ['人越少越隱密的野溪越好', '選擇合法開放、有救生設備與安全警示的場域', '只要水面看起來平靜就可以下水'], ans: 1, tip: '表面平靜的水域底下可能藏有暗流或深潭，一定要選合法安全且有救援規劃的場域！' },
+      { q: '穿好救生衣後，怎麼快速檢查尺寸與鬆緊度是否合格？', opts: ['只要拉鍊拉起來就好', '往上用力拉肩部，救生衣不會滑過下巴', '越寬鬆越舒服越好'], ans: 1, tip: '所有扣環（含跨下帶）扣緊後，往上提拉肩膀不超過下巴，落水才不會滑脫喔！' },
+      { q: '穿救生衣時，「跨下帶（大腿固定帶）」可以嫌麻煩不扣嗎？', opts: ['可以，浮力夠就好', '不行！落水時沒扣會整件上浮卡住脖子甚至脫落', '只有小朋友才需要扣'], ans: 1, tip: '水的浮力會把救生衣往上頂，大人小孩都一定要扣好跨下帶才是真保命！' },
+      { q: '到開放水域體驗獨木舟時，腳上穿哪一種鞋最適合？', opts: ['包覆式水陸兩用鞋（防滑膠鞋）', '夾腳拖鞋或赤腳', '厚重皮鞋'], ans: 0, tip: '包覆式水陸兩用鞋防滑又不怕滑落，上下岸更能保護腳底不被石頭或貝殼割傷！' },
+      { q: '許多救生衣胸前都會附一個「哨子」，它的正確用途是什麼？', opts: ['划船無聊時吹著好玩', '落水或遇到緊急狀況時吹響求救，聲音比喊叫傳更遠', '用來驅趕水面小魚'], ans: 1, tip: '在水上大喊很快會沒力氣，吹響救生哨（特別是無珠防進水哨）最省力又能吸引救援注意！' },
+      { q: '會游泳的人在開放水域划獨木舟時，還需要全程穿救生衣嗎？', opts: ['需要！開放水域狀況多變，全程穿救生衣才安全', '不用，會游泳就不怕溺水', '只要把救生衣放在船上當坐墊就好'], ans: 0, tip: '抽筋、撞擊或體力透支都可能發生在會游泳的人身上，救生衣一定要「穿在身上」才有用！' },
+      { q: '下水活動時，建議穿著什麼材質的衣物最合適？', opts: ['厚重牛仔褲與純棉帽 T', '快乾排汗的防磨衣或輕便運動衣', '寬鬆長裙'], ans: 1, tip: '棉質與牛仔布吸水後會變非常重、拖累行動也容易失溫，快乾材質最安全舒適！' },
+      { q: '使用「救生拋繩袋」救援時，拋出去前最重要的一個動作是？', opts: ['閉上眼睛用力甩', '先抓緊或踩住繩子尾端，避免整條飛出去', '把繩子全部先抽出來打結'], ans: 1, tip: '先抓緊或踩住繩尾，低手把袋子拋出去，才能順利把落水者拉回岸邊！' },
+      { q: '拋出救生拋繩袋時，應該瞄準落水者的哪個位置最安全有效？', opts: ['直接砸向落水者頭頂', '落水者身後或側上方，讓繩子落到他手邊', '往反方向丟'], ans: 1, tip: '拋過側上方或身後一點點，讓亮色浮水繩橫過他面前，最容易抓住又不會砸傷人！' },
+      { q: '拋繩袋裡面的救生繩通常設計成亮黃色或亮橘色，而且具有什麼特性？', opts: ['會沉到水底比較穩', '可以漂浮在水面上，方便落水者看見並抓握', '遇水會自動溶解'], ans: 1, tip: '救生拋繩袋採用「浮水繩」設計，能浮在水面不被水底石頭勾住，也方便落水者抓取！' },
+      { q: '在岸上拉回抓緊拋繩的落水者時，救援者的身體姿勢應該如何？', opts: ['筆直站在最水邊用力往後扯', '壓低重心、雙腳前後微蹲穩固站姿，平穩往岸邊拉回', '把繩子綁在自己腰上轉身就跑'], ans: 1, tip: '切記不要把繩子死綁在自己身上，壓低重心穩健拉繩才能確保雙方安全！' },
+      { q: '如果第一次拋繩沒拋準、繩子已經全部拉出袋外，想馬上補拋第二次該怎麼做？', opts: ['把濕繩子慢慢塞回袋子裡再丟', '將繩子大致收成圈狀拿在手中，直接再次拋出或由隊友接手', '直接放棄離開'], ans: 1, tip: '危急時刻不需急著塞回袋內，快速盤收成束就能再次拋出爭取黃金救援時間！' },
+      { q: '划獨木舟時如果感覺船身劇烈搖晃快翻船，第一個反應應該是什麼？', opts: ['趕快站起來跳船', '保持冷靜、降低身體重心，用槳面輕拍水面平衡', '把船槳丟進水裡'], ans: 1, tip: '「頭低腰軟降重心」是獨木舟穩船秘訣，千萬不要急著站起來喔！' },
+      { q: '在碼頭或岸邊上下獨木舟時，哪一種做法最不容易翻船？', opts: ['一腳直接踩在船邊緣跳上去', '壓低身體重心，手扶船緣、腳先踩向船身正中央再坐下', '請同學從後面幫忙推下水'], ans: 1, tip: '踩在「船身中軸線」並壓低重心，才不會讓船體單側受力而瞬間翻覆！' },
+      { q: '使用雙頭獨木舟槳划行時，雙手握槳的適當寬度怎麼抓最省力？', opts: ['兩手緊靠在一起抓在正中間', '將槳放頭頂，雙手握槳使手肘呈約 90 度直角', '兩手抓在最兩端的槳葉上'], ans: 1, tip: '頭頂 90 度測距法是教練最常用的握槳小撇步，划起來省力又好控制方向！' },
+      { q: '划雙人獨木舟時，通常是由哪一位負責主要控制方向？', opts: ['前座負責節奏、後座負責舵向控制與配合', '兩個人各划各的不用溝通', '把船槳插在水底當煞車'], ans: 0, tip: '前座穩定划槳節奏、後座負責修正方向並互相口令配合，船就能又快又直！' },
+      { q: '划獨木舟前進時，想讓船頭「往右轉」，最基本的方法是？', opts: ['只在船的「左側」向前划大弧度（掃槳）', '只在船的「右側」用力往前划', '兩個人同時往右邊傾斜'], ans: 0, tip: '划左邊船就會往右轉、划右邊船就會往左轉，搭配反向煞車槳轉彎更俐落！' },
+      { q: '萬一划獨木舟不小心翻船落水了，離開船身後應該先做什麼？', opts: ['不管船跟槳，自己趕快往遠方游', '確認呼吸安全、抓緊船身或槳（船本身是大浮具），聽從教練引導復位', '潛到船底把東西撿完'], ans: 1, tip: '獨木舟本身具有極佳浮力，冷靜抓好船與槳並與教練配合，最安全也不會流失裝備！' },
+      { q: '萬一穿著救生衣不小心落水等待救援，怎麼做最能保存體力？', opts: ['拼命拍打水面大喊', '採縮腳抱膝（防失溫姿勢）或仰漂保持呼吸暢通', '在水中把救生衣脫掉'], ans: 1, tip: '穿著救生衣時保持冷靜仰漂或抱膝縮腳減少熱量流失，就能撐到救援到來！' },
+      { q: '在海邊戲水如果不小心被「離岸流」往外海帶走，正確的自救做法是？', opts: ['拼命逆流直線游回沙灘', '保持冷靜，先往「平行海岸」的方向游離離岸流，再斜游回岸', '原地往下潛水'], ans: 1, tip: '離岸流很窄但流速快，逆流硬游會耗盡體力，平行海岸橫游就能輕鬆脫困！' },
+      { q: '在溪流或河岸活動時，發現上游烏雲密布、溪水突然變濁或夾帶枯枝，代表什麼？', opts: ['水變涼快了可以繼續玩', '可能是山洪暴發前兆，應立刻撤離水域前往高處', '代表魚群來了'], ans: 1, tip: '「看天色、看水色」非常重要！溪水混濁、水位突漲或聞到泥土味，必須秒撤到高處！' },
+      { q: '下水前充分「暖身運動」的主要好處是什麼？', opts: ['只是為了拍照好看', '幫助肌肉與關節適應水溫，大幅降低水中抽筋與拉傷風險', '暖身完就可以不用穿救生衣'], ans: 1, tip: '下水前先暖身並用水拍濕手腳胸口適應水溫，能有效預防抽筋！' },
+      { q: '在水中萬一突然「小腿抽筋」，哪一種處理方式最正確？', opts: ['驚慌掙扎並大口吸氣', '保持冷靜浮在水面，將抽筋腳的腳尖往身體方向輕拉伸展並呼救', '立刻潛入水底按摩'], ans: 1, tip: '抽筋時千萬別慌，利用救生衣浮力或水母漂／仰漂，輕扳腳尖伸展小腿並向旁人求助！' },
+      { q: '如果遇到閃電打雷或發布海上／陸上颱風警報，應該怎麼處理開放水域活動？', opts: ['雷聲還很遠，再划 10 分鐘沒關係', '立即停止所有水域活動並遠離水岸，前往安全室內避險', '只要穿上雨衣就能繼續下水'], ans: 1, tip: '水面空曠極易導電，聽到雷聲或遇惡劣天氣，應果斷中止活動並撤離至安全遮蔽處！' },
+      { q: '中區（國立臺中教育大學）開放水域運動中心最主要的兩大獨木舟示範基地是？', opts: ['康橋水岸公園與葫蘆墩親水公園', '淡水河畔與基隆港', '高雄愛河與蓮池潭'], ans: 0, tip: '臺中康橋水岸公園與葫蘆墩親水公園都是中部超棒的獨木舟親水推廣基地！' },
+      { q: '中區開放水域運動中心攜手哪兩個在地專業團隊，共同把關教學與救生安全？', opts: ['臺中市輕艇委員會與水中運動協會中區教練團', '夜市攤商協會與登山社', '自行車車隊與路跑協會'], ans: 0, tip: '由中教大結合輕艇委員會與水中運動協會教練團，打造安全與專業並重的在地協作網！' },
+      { q: '下水體驗開放水域活動前，哪一項做法最正確？', opts: ['直接搶船下水比較好玩', '聽從專業教練團安全講解、確認水況並穿妥裝備', '只聽同學說不用聽教練講解'], ans: 1, tip: '每次活動前的安全講解、拋繩與陸上操舟練習，都是開心玩水又平安回家的關鍵！' }
+    ];
+
+    const DECK_STORAGE_KEY = 'ntcu_water_quiz_deck_v5';
 
     function shuffleArray(arr) {
       const copy = [...arr];
@@ -1314,26 +2759,36 @@
       return copy;
     }
 
+    // 隨機打亂單題的 A / B / C 選項順序並重算正確答案索引
+    function randomizeQuestionOptions(rawItem) {
+      const tagged = rawItem.opts.map((text, idx) => ({
+        text,
+        isCorrect: idx === rawItem.ans
+      }));
+      const shuffled = shuffleArray(tagged);
+      return {
+        q: rawItem.q,
+        opts: shuffled.map((o) => o.text),
+        ans: shuffled.findIndex((o) => o.isCorrect),
+        tip: rawItem.tip
+      };
+    }
+
     function loadDeck() {
       try {
         const raw = JSON.parse(localStorage.getItem(DECK_STORAGE_KEY) || '[]');
-        if (Array.isArray(raw) && raw.every((n) => Number.isInteger(n) && n >= 0 && n < QUIZ_BANK.length)) {
-          return raw;
-        }
+        if (Array.isArray(raw) && raw.every((n) => Number.isInteger(n) && n >= 0 && n < QUIZ_BANK.length)) return raw;
       } catch (_) {}
       return [];
     }
 
     function saveDeck(deck) {
       localStorage.setItem(DECK_STORAGE_KEY, JSON.stringify(deck));
-      deckStatusPill.textContent = `📚 題庫 ${QUIZ_BANK.length} 題（本輪剩 ${deck.length} 題未出）`;
     }
 
-    // 抽出 count 題不重複題目（抽完 32 題自動重新洗牌，並避免同組重複）
     function drawUniqueQuestions(count) {
       let deck = loadDeck();
       const pickedIndices = [];
-
       while (pickedIndices.length < count) {
         if (deck.length === 0) {
           const allIdx = QUIZ_BANK.map((_, i) => i).filter((i) => !pickedIndices.includes(i));
@@ -1341,22 +2796,17 @@
         }
         pickedIndices.push(deck.pop());
       }
-
       saveDeck(deck);
-      return pickedIndices.map((idx) => QUIZ_BANK[idx]);
+      return pickedIndices.map((idx) => randomizeQuestionOptions(QUIZ_BANK[idx]));
     }
 
-    // 初始化頂部題庫狀態顯示
-    (function initDeckDisplay() {
-      let deck = loadDeck();
-      if (deck.length === 0) {
-        deck = shuffleArray(QUIZ_BANK.map((_, i) => i));
-      }
-      saveDeck(deck);
+    (function initDeck() {
+      const deck = loadDeck();
+      if (deck.length === 0) saveDeck(shuffleArray(QUIZ_BANK.map((_, i) => i)));
     })();
 
     /* ============================================================
-       攤位控制列：計數器、音效、全螢幕、畫面切換
+       攤位控制列與畫面切換
        ============================================================ */
     const screens = {
       home: document.getElementById('screen-home'),
@@ -1366,12 +2816,16 @@
     };
 
     const backHomeBtn = document.getElementById('backHomeBtn');
+    const bgmBtn = document.getElementById('bgmBtn');
     const soundBtn = document.getElementById('soundBtn');
     const fsBtn = document.getElementById('fsBtn');
     const playCountEl = document.getElementById('playCount');
     const counterPill = document.getElementById('counterPill');
     const quizContinueModal = document.getElementById('quizContinueModal');
     const reviveModal = document.getElementById('reviveModal');
+    const gachaOverlay = document.getElementById('gachaOverlay');
+    const gachaMysteryCard = document.getElementById('gachaMysteryCard');
+    const gachaText = document.getElementById('gachaText');
 
     let currentMode = 'home';
     let playCount = Number(localStorage.getItem('ntcu_water_play_count') || 0);
@@ -1391,18 +2845,23 @@
       }
     });
 
+    bgmBtn.addEventListener('click', () => {
+      bgmEnabled = !bgmEnabled;
+      bgmBtn.textContent = bgmEnabled ? '🎵 音樂開' : '🔇 音樂關';
+      bgmBtn.classList.toggle('music-on', bgmEnabled);
+      if (bgmEnabled) startBgm();
+      else stopBgm();
+    });
+
     soundBtn.addEventListener('click', () => {
       soundEnabled = !soundEnabled;
-      soundBtn.textContent = soundEnabled ? '🔊 音效開' : '🔇 靜音中';
+      soundBtn.textContent = soundEnabled ? '🔊 音效開' : '🔇 音效關';
       if (soundEnabled) playTone(660, 0.1, 'triangle', 0.12);
     });
 
     fsBtn.addEventListener('click', () => {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen?.().catch(() => {});
-      } else {
-        document.exitFullscreen?.().catch(() => {});
-      }
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
     });
 
     document.addEventListener('fullscreenchange', () => {
@@ -1411,11 +2870,11 @@
 
     function showScreen(name) {
       stopThrowLoop();
+      stopVictoryCelebration();
       quizContinueModal.classList.add('hidden');
       reviveModal.classList.add('hidden');
-      Object.keys(screens).forEach((k) => {
-        screens[k].classList.toggle('hidden', k !== name);
-      });
+      galleryModal.classList.add('hidden');
+      Object.keys(screens).forEach((k) => screens[k].classList.toggle('hidden', k !== name));
       backHomeBtn.classList.toggle('hidden', name === 'home');
     }
 
@@ -1424,6 +2883,14 @@
     document.getElementById('replayBtn').addEventListener('click', () => {
       if (currentMode === 'quiz') startQuiz();
       else if (currentMode === 'throw') startThrowGame();
+      else showScreen('home');
+    });
+    document.getElementById('moreFireworkBtn').addEventListener('click', () => {
+      launchConfettiShower(45);
+      launchFireworkBurst(celebCanvas.width * (0.22 + Math.random() * 0.56), celebCanvas.height * (0.16 + Math.random() * 0.28), 86, true);
+      launchRocketFirework(celebCanvas.width * (0.2 + Math.random() * 0.6), celebCanvas.height * (0.15 + Math.random() * 0.28), true);
+      launchShootingStar();
+      setTimeout(launchShootingStar, 220);
     });
 
     function renderHearts(hp, maxHp) {
@@ -1437,32 +2904,124 @@
     }
 
     /* ============================================================
-       結算畫面共用函式
+       抽卡開獎過場 ＋ 顯示專屬英雄照結算畫面
        ============================================================ */
-    function showResult({ passed, title, scoreLine, tip, stars }) {
-      incrementCounter();
-      document.getElementById('resStars').textContent = stars;
+    function displayResultCard({ card, passed, isNew, title, scoreLine, tip, stars, skipCounter = false }) {
+      if (!skipCounter) incrementCounter();
+
+      const polaroid = document.getElementById('heroPolaroid');
+      const stage = document.getElementById('heroPhotoStage');
+      const cornerPill = document.getElementById('rarityCornerPill');
+      const svgHost = document.getElementById('heroSvgHost');
+      const banner = document.getElementById('resCheerBanner');
+
+      polaroid.className = `hero-photo-polaroid rarity-${card.rarity}`;
+      stage.className = `hero-photo-stage ${card.bg}`;
+      svgHost.innerHTML = buildHeroSVG(card);
+
+      if (card.rarity === 'SSR') {
+        cornerPill.className = 'rarity-corner-pill r-SSR';
+        cornerPill.textContent = `✨ SSR 超稀有 (${card.probText})`;
+      } else if (card.rarity === 'SR') {
+        cornerPill.className = 'rarity-corner-pill r-SR';
+        cornerPill.textContent = `⭐ SR 稀有 (${card.probText})`;
+      } else if (card.rarity === 'R') {
+        cornerPill.className = 'rarity-corner-pill r-R';
+        cornerPill.textContent = `R 經典 (${card.probText})`;
+      } else {
+        cornerPill.className = 'rarity-corner-pill r-TRY';
+        cornerPill.textContent = '🌱 見習卡';
+      }
+
+      document.getElementById('heroStamp').innerHTML = passed
+        ? (card.rarity === 'SSR' ? '<span>傳說神運</span><span style="font-size:15px;">SSR!</span>' : '<span>榮譽認證</span><span style="font-size:15px;">過關！</span>')
+        : '<span>勇敢挑戰</span><span style="font-size:15px;">加油！</span>';
+
+      document.getElementById('heroRankLabel').textContent = card.name + (isNew ? ' 🆕' : '');
+      document.getElementById('heroCardSlogan').textContent = card.slogan;
+      document.getElementById('heroCardCode').textContent = `${card.code} ｜ 中區（中教大）開放水域運動中心`;
+
+      const starsEl = document.getElementById('resStars');
+      if (card.rarity === 'SSR') {
+        starsEl.classList.add('ssr-stars');
+        starsEl.innerHTML = '<span>★</span><span>★</span><span>★</span>';
+      } else {
+        starsEl.classList.remove('ssr-stars');
+        starsEl.textContent = stars;
+      }
       const titleEl = document.getElementById('resTitle');
       titleEl.textContent = title;
-      titleEl.style.color = passed ? 'var(--coral-red)' : 'var(--ocean-top)';
+      titleEl.style.color = card.rarity === 'SSR' ? '#D97706' : passed ? 'var(--coral-red)' : 'var(--ocean-top)';
       document.getElementById('resScoreLine').textContent = scoreLine;
 
-      const banner = document.getElementById('resPrizeBanner');
-      if (passed) {
-        banner.classList.remove('retry');
-        banner.innerHTML = '🎁 恭喜過關！請將此畫面出示給關主領取過關好禮！';
-        sfxWin();
+      banner.classList.remove('retry', 'ssr-banner');
+      if (card.rarity === 'SSR') {
+        banner.classList.add('ssr-banner');
+        banner.innerHTML = `🌈 太神啦！你抽中出現率僅 <strong>${card.probText}</strong> 的超稀有 <strong>SSR</strong> 英雄照！快合照留念！`;
+      } else if (passed) {
+        banner.innerHTML = `📸 恭喜解鎖專屬英雄照${isNew ? '（圖鑑新收集！）' : ''}！歡迎跟螢幕合照留念！`;
       } else {
         banner.classList.add('retry');
-        banner.innerHTML = '💪 差一點點就過關囉！再挑戰一次把好禮帶回家！';
-        sfxSplash();
+        banner.innerHTML = '💪 再挑戰一次過關，就能隨機抽取 12 款水域小英雄照（含 3 款超稀有 SSR）！';
       }
       document.getElementById('resTip').textContent = tip;
+
       showScreen('result');
+      if (passed) {
+        sfxWinFanfare(card.rarity === 'SSR');
+        startVictoryCelebration(card.rarity === 'SSR');
+      } else {
+        sfxSplash();
+        launchConfettiShower(25);
+      }
     }
 
+    function showResult({ passed, title, scoreLine, tip, stars, isThreeStars = false, round = 1 }) {
+      if (!passed) {
+        displayResultCard({ card: TRY_AGAIN_CARD, passed: false, isNew: false, title, scoreLine, tip, stars });
+        return;
+      }
+
+      const threeStarActive = Boolean(isThreeStars || stars === '⭐⭐⭐');
+      const { card: drawnCard, boostInfo } = drawRandomHeroCard(threeStarActive, round);
+      const isNew = unlockHeroCard(drawnCard.id);
+
+      gachaMysteryCard.classList.toggle('is-ssr', drawnCard.rarity === 'SSR');
+      if (drawnCard.rarity === 'SSR') {
+        gachaText.textContent = '🌈 出現神秘炫彩光芒！！超稀有英雄即將降臨… ✨';
+      } else if (boostInfo.boosted) {
+        gachaText.textContent = `⭐⭐⭐ 三星幸運加碼（第 ${boostInfo.tier} 輪・SSR 機率 ${boostInfo.ssrTotal}%）召喚中… ✨`;
+      } else {
+        gachaText.textContent = '✨ 正在召喚你的專屬水域小英雄紀念照… ✨';
+      }
+      gachaOverlay.classList.remove('hidden');
+      sfxGachaDrumroll();
+      launchShootingStar();
+
+      setTimeout(() => {
+        gachaOverlay.classList.add('hidden');
+        const finalTitle = drawnCard.rarity === 'SSR'
+          ? '🎉 歐皇誕生！抽中超稀有 SSR 英雄！'
+          : drawnCard.rarity === 'SR'
+            ? '🌟 太幸運了！抽中 SR 稀有英雄！'
+            : title;
+        const boostTip = boostInfo.boosted
+          ? `${tip}（本次享 ⭐⭐⭐ 第 ${boostInfo.tier} 輪稀有度加碼，SSR 機率提升至 ${boostInfo.ssrTotal}%！）`
+          : tip;
+        displayResultCard({
+          card: drawnCard,
+          passed: true,
+          isNew,
+          title: finalTitle,
+          scoreLine,
+          tip: boostTip,
+          stars
+        });
+      }, 1050);
+    } 
+
     /* ============================================================
-       關卡二：🛶 水域安全快問快答（3 格血量 × 每次 5 題不重複）
+       關卡二：🛶 水域安全快問快答（3 格血量 × 32 題不重複 × 隨機選項）
        ============================================================ */
     const QUIZ_MAX_HP = 3;
     let quizSet = [];
@@ -1474,6 +3033,7 @@
     let quizHp = QUIZ_MAX_HP;
     let quizLocked = false;
 
+    const quizPanelEl = document.getElementById('quizPanel');
     const qHpBoxEl = document.getElementById('qHpBox');
     const qHpHeartsEl = document.getElementById('qHpHearts');
     const qRoundNumEl = document.getElementById('qRoundNum');
@@ -1508,10 +3068,17 @@
       renderQuestion();
     }
 
-    function updateQuizTrack() {
+    function updateQuizTrack(didCheer = false) {
       qTotalScoreEl.textContent = quizTotalCorrect;
       const pct = 6 + (quizRoundCorrect / 5) * 82;
       trackDuckEl.style.left = `${pct}%`;
+      if (didCheer) {
+        trackDuckEl.classList.remove('cheer');
+        void trackDuckEl.offsetWidth;
+        trackDuckEl.classList.add('cheer');
+        const rect = trackDuckEl.getBoundingClientRect();
+        launchFireworkBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 26, false);
+      }
       const dots = trackDotsEl.querySelectorAll('.track-dot');
       dots.forEach((d, idx) => d.classList.toggle('done', idx < quizRoundCorrect));
     }
@@ -1520,6 +3087,9 @@
       quizLocked = false;
       const item = quizSet[quizIdx];
       qIndexEl.textContent = quizIdx + 1;
+      questionTextEl.style.animation = 'none';
+      void questionTextEl.offsetWidth;
+      questionTextEl.style.animation = '';
       questionTextEl.textContent = `Q${quizIdx + 1}. ${item.q}`;
       feedbackBarEl.classList.add('hidden');
       feedbackBarEl.classList.remove('is-ok', 'is-no');
@@ -1551,11 +3121,14 @@
         feedbackBarEl.classList.add('is-ok');
         feedbackTextEl.innerHTML = `✅ <strong>答對了！</strong> ${item.tip}`;
         sfxCorrect();
-        updateQuizTrack();
+        updateQuizTrack(true);
       } else {
         quizHp = Math.max(0, quizHp - 1);
         qHpHeartsEl.textContent = renderHearts(quizHp, QUIZ_MAX_HP);
         flashHpBox(qHpBoxEl, 'hurt');
+        quizPanelEl.classList.remove('wobble');
+        void quizPanelEl.offsetWidth;
+        quizPanelEl.classList.add('wobble');
         clickedBtn.classList.add('wrong');
         allBtns[item.ans].classList.add('correct');
         feedbackBarEl.classList.add('is-no');
@@ -1563,23 +3136,30 @@
         sfxWrong();
       }
 
-      if (quizHp <= 0) {
-        nextQBtn.textContent = '血量歸零・看成績 ➔';
-      } else if (quizIdx === 4) {
-        nextQBtn.textContent = '完成本輪 5 題 ➔';
-      } else {
-        nextQBtn.textContent = '下一題 ➔';
-      }
+      if (quizHp <= 0) nextQBtn.textContent = quizTotalCorrect >= 3 ? '血量歸零・抽取小英雄照 ➔' : '血量歸零・看結算 ➔';
+      else if (quizIdx === 4) nextQBtn.textContent = '完成本輪 5 題 ➔';
+      else nextQBtn.textContent = '下一題 ➔';
       feedbackBarEl.classList.remove('hidden');
     }
 
-    function finishQuizRun() {
+     function finishQuizRun() {
       const passed = quizTotalCorrect >= 3;
+      const wrongCount = quizTotalAnswered - quizTotalCorrect;
+      const isThreeStars = passed && wrongCount === 0;
+      const stars = wrongCount === 0 ? '⭐⭐⭐' : wrongCount <= 2 ? '⭐⭐☆' : '⭐☆☆';
       const isSuper = quizTotalCorrect >= 8;
       showResult({
         passed,
-        stars: isSuper ? '⭐⭐⭐' : passed ? '⭐⭐☆' : '⭐☆☆',
-        title: isSuper ? '神級連闖！金牌水域安全戰士' : passed ? '闖關成功！安全親水小達人' : '血量歸零！再接再厲',
+        isThreeStars,
+        round: quizRound,
+        stars,
+        title: isThreeStars
+          ? `⭐⭐⭐ 第 ${quizRound} 輪滿分！超強水域小英雄`
+          : isSuper
+            ? '神級連闖！水域知識小英雄'
+            : passed
+              ? '恭喜過關！水域安全小英雄'
+              : '差一點點！再接再厲',
         scoreLine: `共挑戰 ${quizRound} 輪｜累計答對 ${quizTotalCorrect} / ${quizTotalAnswered} 題！`,
         tip: '記住「叫叫伸拋划」救溺五步與救生衣跨下帶檢查，下次來康橋或葫蘆墩水岸安心划獨木舟吧！'
       });
@@ -1595,7 +3175,6 @@
         quizIdx += 1;
         renderQuestion();
       } else {
-        // 完成本輪 5 題！如果本輪全對 5/5 且未滿血，額外獎勵 +1 血
         let bonusMsg = '';
         if (quizRoundCorrect === 5 && quizHp < QUIZ_MAX_HP) {
           quizHp += 1;
@@ -1603,15 +3182,25 @@
           bonusMsg = '<br>✨ <strong>本輪全對獎勵：回復 1 格血量！</strong>';
           sfxHeal();
         } else {
-          sfxWin();
+          sfxWinFanfare(false);
         }
+        launchConfettiShower(35);
+        launchShootingStar();
+
+        const stillThreeStars = quizTotalAnswered === quizTotalCorrect;
+        const currBoost = getRarityBoostInfo(stillThreeStars, quizRound);
+        const nextBoost = getRarityBoostInfo(true, quizRound + 1);
+        const rateHint = stillThreeStars
+          ? (quizRound < 6
+            ? `<br>⭐⭐⭐ <strong>三星全對加碼中</strong>：現在抽卡 SSR 機率 <strong>${currBoost.ssrTotal}%</strong>，繼續挑戰第 ${quizRound + 1} 輪且維持全對可再提升至 <strong>${nextBoost.ssrTotal}%</strong>！`
+            : `<br>⭐⭐⭐ <strong>已達第 6 輪最高三星加碼上限（SSR 機率 ${currBoost.ssrTotal}%）！</strong>`)
+          : `<br>💡 目前已有答錯題目（非 3 顆星，無額外機率加成），快來抽取你的英雄照吧！`;
 
         document.getElementById('qcBadge').textContent = `🎉 第 ${quizRound} 輪 5 題完成！`;
         document.getElementById('qcTitle').textContent =
-          quizTotalCorrect >= 3 ? '太棒了！你已達過關領獎門檻！' : '加油！再闖一輪就能領獎囉！';
+          quizTotalCorrect >= 3 ? '太棒了！可以隨機抽取小英雄紀念照囉！' : '加油！再闖一輪答對滿 3 題即可抽卡！';
         document.getElementById('qcSub').innerHTML =
-          `目前累計答對 <strong>${quizTotalCorrect}</strong> 題｜剩餘血量 ${renderHearts(quizHp, QUIZ_MAX_HP)}${bonusMsg}<br>` +
-          `要直接領獎結算，還是帶著剩餘血量挑戰下一組 <strong>5 題全新題目</strong>？`;
+          `目前累計答對 <strong>${quizTotalCorrect}</strong> 題｜剩餘血量 ${renderHearts(quizHp, QUIZ_MAX_HP)}${bonusMsg}${rateHint}`;
         quizContinueModal.classList.remove('hidden');
       }
     });
@@ -1631,7 +3220,7 @@
     document.getElementById('startQuizBtn').addEventListener('click', startQuiz);
 
     /* ============================================================
-       關卡一：🎯 神準拋繩救援王（5 格血量 × 3 大關卡 × 答題復活）
+       關卡一：🎯 神準拋繩救援王（5 格血量 × 3 大關卡 × 豐富水面動畫）
        ============================================================ */
     const THROW_MAX_HP = 5;
     const THROW_GOAL_RESCUES = 10;
@@ -1648,7 +3237,6 @@
     const throwToastEl = document.getElementById('throwToast');
     const throwHoldBtn = document.getElementById('throwHoldBtn');
 
-    // 急救復活彈窗元素
     const reviveQuestionEl = document.getElementById('reviveQuestion');
     const reviveOptionsEl = document.getElementById('reviveOptions');
     const reviveFeedbackEl = document.getElementById('reviveFeedback');
@@ -1692,19 +3280,11 @@
       const baseX = minX + Math.random() * (maxX - minX);
       const dir = Math.random() < 0.5 ? 1 : -1;
       const speed = stage.num === 1 && rescues === 0 ? 0 : (stage.speed + Math.random() * 18) * dir;
-      // 血量少於 5 且第 2 關後有機會出現金色補血小鴨
       const isGolden = hp < THROW_MAX_HP && rescues >= 2 && Math.random() < 0.34;
       const wind = stage.windMax > 0 ? Math.round((Math.random() * 2 - 1) * stage.windMax) : 0;
 
       return {
-        target: {
-          x: baseX,
-          y: waterY,
-          vx: speed,
-          minX: cw * 0.34,
-          maxX: cw * 0.89,
-          isGolden
-        },
+        target: { x: baseX, y: waterY, vx: speed, minX: cw * 0.34, maxX: cw * 0.89, isGolden },
         wind
       };
     }
@@ -1726,12 +3306,15 @@
           combo: 0,
           score: 0,
           reviveUsed: false,
-          phase: 'aim', // aim | charging | flying | pulling | missed | revive | done
+          phase: 'aim',
           power: 0.15,
           powerDir: 1,
           wind: spawned.wind,
           bag: null,
           splashes: [],
+          ripples: [],
+          floatTexts: [],
+          jumpFish: { active: false, x: 0, y: 0, vx: 0, vy: 0, timer: 2.5 },
           target: spawned.target,
           time: 0,
           phaseTimer: 0
@@ -1779,7 +3362,7 @@
     function beginCharge(e) {
       if (e) e.preventDefault();
       if (!tState || tState.phase !== 'aim') return;
-      getAudioCtx();
+      ensureAudioCtx();
       tState.phase = 'charging';
       tState.power = 0.08;
       tState.powerDir = 1;
@@ -1792,17 +3375,9 @@
       if (!tState || tState.phase !== 'charging') return;
       throwHoldBtn.classList.remove('charging');
       throwHoldBtn.textContent = '🎯 按住蓄力・放開拋繩！';
-
       const origin = getDockOrigin();
       const { vx, vy, gravity } = computeLaunchVelocity(tState.power);
-      tState.bag = {
-        x: origin.x,
-        y: origin.y,
-        vx,
-        vy,
-        gravity,
-        rot: 0
-      };
+      tState.bag = { x: origin.x, y: origin.y, vx, vy, gravity, rot: 0 };
       tState.phase = 'flying';
       sfxThrow();
     }
@@ -1813,14 +3388,10 @@
     window.addEventListener('pointercancel', releaseThrow);
 
     window.addEventListener('keydown', (e) => {
-      if (e.code === 'Space' && !screens.throw.classList.contains('hidden') && !e.repeat) {
-        beginCharge(e);
-      }
+      if (e.code === 'Space' && !screens.throw.classList.contains('hidden') && !e.repeat) beginCharge(e);
     });
     window.addEventListener('keyup', (e) => {
-      if (e.code === 'Space' && !screens.throw.classList.contains('hidden')) {
-        releaseThrow();
-      }
+      if (e.code === 'Space' && !screens.throw.classList.contains('hidden')) releaseThrow();
     });
 
     window.addEventListener('resize', () => {
@@ -1835,17 +3406,21 @@
       }
     });
 
-    function addSplashes(x, y, count = 14) {
+    function addSplashes(x, y, count = 16) {
+      tState.ripples.push({ x, y: y + 4, r: 8, maxR: 62, life: 0.75 });
       for (let i = 0; i < count; i++) {
         tState.splashes.push({
-          x,
-          y,
-          vx: (Math.random() - 0.5) * 180,
-          vy: -60 - Math.random() * 140,
+          x, y,
+          vx: (Math.random() - 0.5) * 200,
+          vy: -70 - Math.random() * 155,
           r: 3 + Math.random() * 5,
-          life: 0.65 + Math.random() * 0.25
+          life: 0.65 + Math.random() * 0.28
         });
       }
+    }
+
+    function addFloatText(x, y, text, color) {
+      tState.floatTexts.push({ x, y, text, color, vy: -58, life: 1.1 });
     }
 
     function openReviveQuiz() {
@@ -1883,12 +3458,14 @@
               spawnNextThrowTarget();
             };
             sfxHeal();
+            launchConfettiShower(30);
+            launchShootingStar();
           } else {
             btn.classList.add('wrong');
             allBtns[item.ans].classList.add('correct');
             reviveFeedbackEl.classList.add('is-no');
             reviveFeedbackTextEl.innerHTML = `💔 <strong>答錯了！正確答案是「${item.opts[item.ans]}」</strong>：${item.tip}`;
-            reviveActionBtn.textContent = '查看救援結算 ➔';
+            reviveActionBtn.textContent = tState.rescues >= THROW_PASS_RESCUES ? '抽取小英雄紀念照 ➔' : '查看救援結算 ➔';
             reviveActionBtn.onclick = () => {
               reviveModal.classList.add('hidden');
               endThrowGame();
@@ -1903,14 +3480,16 @@
       reviveModal.classList.remove('hidden');
     }
 
-    function endThrowGame() {
+     function endThrowGame() {
       tState.phase = 'done';
       const passed = tState.rescues >= THROW_PASS_RESCUES;
       const fullClear = tState.rescues >= THROW_GOAL_RESCUES;
       showResult({
         passed,
+        isThreeStars: fullClear,
+        round: 1,
         stars: fullClear ? '⭐⭐⭐' : passed ? '⭐⭐☆' : '⭐☆☆',
-        title: fullClear ? '全關制霸！金牌神準救援王' : passed ? '救援過關！水域守護小英雄' : '血量歸零！再試一次就成功了',
+        title: fullClear ? '⭐⭐⭐ 全關制霸！神準救援小英雄' : passed ? '恭喜過關！水域守護小英雄' : '血量歸零！再試一次就成功了',
         scoreLine: `累計成功救援 ${tState.rescues} 隻小鴨 ｜ 總分 ${tState.score} 分`,
         tip: '真實水域救援記得「先抓緊繩尾、低手拋向落水者身側」，安全又有效！'
       });
@@ -1928,6 +3507,8 @@
 
       if (tState.rescues > 0 && currStage.num > prevStageNum) {
         setToast(`🎉 晉級 ${currStage.name}！注意水流與風向！`, '#4E8232');
+        launchConfettiShower(28);
+        launchShootingStar();
       } else if (tState.target.isGolden) {
         setToast('✨ 金色小鴨出現！救到立刻回復 1 格血量！', '#D96E24');
       } else {
@@ -1941,11 +3522,8 @@
         return;
       }
       if (tState.hp <= 0) {
-        if (!tState.reviveUsed) {
-          openReviveQuiz();
-        } else {
-          endThrowGame();
-        }
+        if (!tState.reviveUsed) openReviveQuiz();
+        else endThrowGame();
         return;
       }
       spawnNextThrowTarget();
@@ -1955,6 +3533,26 @@
       if (!tState || tState.phase === 'revive' || tState.phase === 'done') return;
       tState.time += dt;
       const waterY = ch * 0.72;
+
+      const jf = tState.jumpFish;
+      if (!jf.active) {
+        jf.timer -= dt;
+        if (jf.timer <= 0) {
+          jf.active = true;
+          jf.x = cw * (0.3 + Math.random() * 0.55);
+          jf.y = waterY + 12;
+          jf.vx = (Math.random() < 0.5 ? 1 : -1) * 75;
+          jf.vy = -210;
+        }
+      } else {
+        jf.x += jf.vx * dt;
+        jf.vy += 420 * dt;
+        jf.y += jf.vy * dt;
+        if (jf.y > waterY + 18) {
+          jf.active = false;
+          jf.timer = 3.2 + Math.random() * 3.5;
+        }
+      }
 
       if (tState.target && (tState.phase === 'aim' || tState.phase === 'charging' || tState.phase === 'flying')) {
         tState.target.x += tState.target.vx * dt;
@@ -1984,7 +3582,7 @@
 
         if (b.y >= waterY) {
           b.y = waterY;
-          addSplashes(b.x, waterY, 16);
+          addSplashes(b.x, waterY, 18);
           const stage = getStageInfo(tState.rescues);
           const dist = Math.abs(b.x - tState.target.x);
           const hitDirect = Math.max(42, cw * 0.054 * stage.targetScale);
@@ -1995,34 +3593,38 @@
             tState.combo += 1;
             const basePts = dist <= hitDirect ? 100 : 70;
             const comboPts = (tState.combo - 1) * 15;
-            tState.score += basePts + comboPts;
+            const gained = basePts + comboPts;
+            tState.score += gained;
 
             let healNote = '';
             if ((tState.target.isGolden || tState.combo % 3 === 0) && tState.hp < THROW_MAX_HP) {
               tState.hp += 1;
               flashHpBox(tHpBoxEl, 'heal');
               healNote = ' ❤️+1血!';
+              addFloatText(tState.target.x, waterY - 62, '❤️ 血量 +1！', '#DF4637');
               sfxHeal();
             } else {
               sfxCorrect();
             }
 
-            tState.phase = 'pulling';
-            tState.phaseTimer = 0.9;
-            setToast(
-              (dist <= hitDirect ? `🎯 神準直擊！+${basePts + comboPts}` : `🛟 抓到救生繩！+${basePts + comboPts}`) + healNote,
+            addFloatText(
+              tState.target.x,
+              waterY - 34,
+              dist <= hitDirect ? `🎯 神準 +${gained}!` : `🛟 救到了 +${gained}!`,
               '#4E8232'
             );
+
+            tState.phase = 'pulling';
+            tState.phaseTimer = 0.92;
+            setToast((dist <= hitDirect ? `🎯 神準直擊！+${gained}` : `🛟 抓到救生繩！+${gained}`) + healNote, '#4E8232');
           } else {
             tState.hp = Math.max(0, tState.hp - 1);
             tState.combo = 0;
             flashHpBox(tHpBoxEl, 'hurt');
+            addFloatText(b.x, waterY - 30, '💔 扣 1 血', '#DF4637');
             tState.phase = 'missed';
             tState.phaseTimer = 0.95;
-            setToast(
-              b.x < tState.target.x ? '💔 扣1血！力道再大一點點！' : '💔 扣1血！拋過頭囉，力道小一點！',
-              '#DF4637'
-            );
+            setToast(b.x < tState.target.x ? '💔 扣1血！力道再大一點點！' : '💔 扣1血！拋過頭囉，力道小一點！', '#DF4637');
             sfxWrong();
           }
           updateThrowHUD();
@@ -2052,6 +3654,18 @@
         p.life -= dt;
         return p.life > 0;
       });
+
+      tState.ripples = tState.ripples.filter((rp) => {
+        rp.r += (rp.maxR - rp.r) * dt * 4.5;
+        rp.life -= dt;
+        return rp.life > 0;
+      });
+
+      tState.floatTexts = tState.floatTexts.filter((ft) => {
+        ft.y += ft.vy * dt;
+        ft.life -= dt;
+        return ft.life > 0;
+      });
     }
 
     function drawThrow() {
@@ -2060,7 +3674,6 @@
       const origin = getDockOrigin();
       const stage = getStageInfo(tState.rescues);
 
-      // 1. 山聚海樂天空漸層
       const skyGrad = ctx.createLinearGradient(0, 0, 0, waterY);
       skyGrad.addColorStop(0, '#0098C8');
       skyGrad.addColorStop(0.55, '#6CD1D4');
@@ -2068,14 +3681,29 @@
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, cw, waterY + 10);
 
-      // 2. 可愛白雲
-      ctx.fillStyle = 'rgba(255,255,255,0.88)';
-      drawCloud(cw * 0.28 + Math.sin(tState.time * 0.4) * 10, ch * 0.17, 0.85);
-      drawCloud(cw * 0.72 + Math.cos(tState.time * 0.35) * 12, ch * 0.21, 0.75);
+      drawCanvasSun(cw * 0.14, ch * 0.19, tState.time);
 
-      // 3. 風向提示牌（第 2、3 關顯示）
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
+      drawCloud(cw * 0.32 + Math.sin(tState.time * 0.45) * 14, ch * 0.17, 0.85);
+      drawCloud(cw * 0.72 + Math.cos(tState.time * 0.35) * 14, ch * 0.21, 0.75);
+
       if (Math.abs(tState.wind) >= 12) {
         const isRight = tState.wind > 0;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 4; i++) {
+          const speed = (isRight ? 1 : -1) * (90 + Math.abs(tState.wind));
+          const wx = ((tState.time * speed + i * 240) % (cw + 120) + (cw + 120)) % (cw + 120) - 60;
+          const wy = ch * (0.24 + i * 0.1);
+          ctx.beginPath();
+          ctx.moveTo(wx, wy);
+          ctx.lineTo(wx + (isRight ? 42 : -42), wy);
+          ctx.stroke();
+        }
+        ctx.restore();
+
         const label = isRight ? `🍃 順風向右 +${Math.abs(tState.wind)}` : `🍃 逆風向左 -${Math.abs(tState.wind)}`;
         ctx.save();
         ctx.fillStyle = 'rgba(255,255,255,0.92)';
@@ -2089,7 +3717,6 @@
         ctx.restore();
       }
 
-      // 4. 草綠山丘背景
       ctx.fillStyle = '#79A637';
       ctx.beginPath();
       ctx.moveTo(cw * 0.18, waterY);
@@ -2098,7 +3725,30 @@
       ctx.closePath();
       ctx.fill();
 
-      // 5. 動態河水
+      if (tState.jumpFish.active) {
+        const jf = tState.jumpFish;
+        ctx.save();
+        ctx.translate(jf.x, jf.y);
+        if (jf.vx < 0) ctx.scale(-1, 1);
+        ctx.rotate(Math.atan2(jf.vy, Math.abs(jf.vx)) * 0.6);
+        ctx.fillStyle = '#F47A38';
+        ctx.strokeStyle = '#14468A';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 12, 7.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-11, 0);
+        ctx.lineTo(-19, -7);
+        ctx.lineTo(-19, 7);
+        ctx.closePath();
+        ctx.fillStyle = '#FFD15C';
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
       const waterGrad = ctx.createLinearGradient(0, waterY, 0, ch);
       waterGrad.addColorStop(0, '#1696D2');
       waterGrad.addColorStop(1, '#0D62A6');
@@ -2112,14 +3762,23 @@
         const wy = waterY + 16 + row * ((ch - waterY) * 0.28);
         ctx.beginPath();
         for (let x = 0; x <= cw; x += 48) {
-          const offset = Math.sin(tState.time * (2.4 + stage.num * 0.5) + x * 0.03 + row) * 4;
+          const offset = Math.sin(tState.time * (2.5 + stage.num * 0.5) + x * 0.03 + row) * 4;
           if (x === 0) ctx.moveTo(x, wy + offset);
           else ctx.lineTo(x, wy + offset);
         }
         ctx.stroke();
       }
 
-      // 6. 岸邊與木棧道
+      tState.ripples.forEach((rp) => {
+        ctx.save();
+        ctx.strokeStyle = `rgba(255,255,255,${Math.max(0, rp.life)})`;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.3, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      });
+
       ctx.fillStyle = '#6FA239';
       ctx.beginPath();
       ctx.moveTo(0, ch * 0.56);
@@ -2135,10 +3794,8 @@
       ctx.fillRect(0, ch * 0.62, cw * 0.19, 16);
       ctx.strokeRect(-2, ch * 0.62, cw * 0.19 + 2, 16);
 
-      // 7. 岸上救援小鴨
-      drawRescuerDuck(origin.x - 16, origin.y - 6, tState.phase === 'charging');
+      drawRescuerDuck(origin.x - 16, origin.y - 6, tState.phase === 'charging', tState.phase === 'pulling');
 
-      // 8. 落水目標小鴨與救援範圍圈
       if (tState.target) {
         const tx = tState.target.x;
         const ty = tState.target.y;
@@ -2156,7 +3813,6 @@
         drawTargetDuck(tx, ty, tState.phase === 'pulling', tState.target.isGolden);
       }
 
-      // 9. 蓄力虛線預覽（顯示前段拋物線，讓挑戰保留趣味）
       if (tState.phase === 'charging') {
         const { vx, vy, gravity } = computeLaunchVelocity(tState.power);
         ctx.save();
@@ -2190,7 +3846,6 @@
         ctx.fillText('拋繩力道', bx, by + 34);
       }
 
-      // 10. 拋繩袋＋亮黃色救生繩
       if (tState.bag) {
         const b = tState.bag;
         const midX = (origin.x + b.x) * 0.5;
@@ -2218,13 +3873,59 @@
         ctx.restore();
       }
 
-      // 11. 水花粒子
       tState.splashes.forEach((p) => {
         ctx.fillStyle = `rgba(255,255,255,${Math.min(1, p.life * 1.4)})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
       });
+
+      tState.floatTexts.forEach((ft) => {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, ft.life * 1.5);
+        ctx.font = '900 22px "jf-openhuninn", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 5;
+        ctx.strokeText(ft.text, ft.x, ft.y);
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y);
+        ctx.restore();
+      });
+    }
+
+    function drawCanvasSun(cx, cy, t) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.save();
+      ctx.rotate(t * 0.35);
+      ctx.strokeStyle = '#14468A';
+      ctx.lineWidth = 2.8;
+      ctx.lineCap = 'round';
+      for (let i = 0; i < 8; i++) {
+        ctx.rotate(Math.PI / 4);
+        ctx.beginPath();
+        ctx.moveTo(0, -25);
+        ctx.lineTo(0, -32);
+        ctx.stroke();
+      }
+      ctx.restore();
+      ctx.fillStyle = '#FFD15C';
+      ctx.strokeStyle = '#14468A';
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.arc(0, 0, 20, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#14468A';
+      ctx.beginPath();
+      ctx.arc(-6, -2, 2.2, 0, Math.PI * 2);
+      ctx.arc(6, -2, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, 2, 5.5, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+      ctx.restore();
     }
 
     function drawCloud(cx, cy, s) {
@@ -2239,9 +3940,10 @@
       ctx.restore();
     }
 
-    function drawRescuerDuck(x, y, charging) {
+    function drawRescuerDuck(x, y, charging, cheering) {
       ctx.save();
-      ctx.translate(x, y);
+      const bounce = cheering ? Math.abs(Math.sin(tState.time * 14)) * -10 : 0;
+      ctx.translate(x, y + bounce);
       if (charging) ctx.rotate(-0.14);
       ctx.fillStyle = '#DF4637';
       ctx.strokeStyle = '#14468A';
@@ -2265,7 +3967,7 @@
       ctx.stroke();
       ctx.fillStyle = '#FFE169';
       ctx.beginPath();
-      ctx.arc(16, 8, 7, 0, Math.PI * 2);
+      ctx.arc(16, cheering ? -4 : 8, 7, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
       ctx.restore();
@@ -2274,7 +3976,6 @@
     function drawTargetDuck(x, y, happy, isGolden) {
       ctx.save();
       ctx.translate(x, y);
-      // 救生圈
       ctx.fillStyle = isGolden ? '#FFF3B0' : '#FFFFFF';
       ctx.strokeStyle = '#14468A';
       ctx.lineWidth = 3.2;
@@ -2286,14 +3987,12 @@
       ctx.fillRect(-22, 0, 10, 12);
       ctx.fillRect(12, 0, 10, 12);
 
-      // 小鴨頭
       ctx.fillStyle = isGolden ? '#FFD15C' : '#FFE169';
       ctx.beginPath();
       ctx.arc(0, -12, 17, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      // 金鴨專屬頭頂補血小愛心標記
       if (isGolden) {
         ctx.font = 'bold 16px sans-serif';
         ctx.textAlign = 'center';
@@ -2319,8 +4018,8 @@
       ctx.fillStyle = isGolden ? '#FFD15C' : '#FFE169';
       const wave = Math.sin(tState.time * 8) * 5;
       ctx.beginPath();
-      ctx.arc(-20, -8 + (happy ? -6 : wave), 6.5, 0, Math.PI * 2);
-      ctx.arc(20, -8 + (happy ? -6 : -wave), 6.5, 0, Math.PI * 2);
+      ctx.arc(-20, -8 + (happy ? -7 : wave), 6.5, 0, Math.PI * 2);
+      ctx.arc(20, -8 + (happy ? -7 : -wave), 6.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
       ctx.restore();
@@ -2339,6 +4038,207 @@
     }
 
     document.getElementById('startThrowBtn').addEventListener('click', startThrowGame);
+  </script>
+  <script>
+    (() => {
+      // 1. 清除可能殘留的舊版放大容器
+      document.getElementById('heroZoomOverlay')?.remove();
+      document.getElementById('heroBigModal')?.remove();
+      document.getElementById('heroBigModalStyle')?.remove();
+
+      // 2. 自動注入大圖拍照專用樣式（佔螢幕寬 1/2 左右、高約 75%）
+      const style = document.createElement('style');
+      style.id = 'heroBigModalStyle';
+      style.textContent = `
+        #heroPolaroid { cursor: zoom-in !important; }
+        .big-zoom-hint {
+          position: absolute;
+          top: 10px;
+          right: 10px;
+          z-index: 8;
+          background: rgba(20, 70, 138, 0.88);
+          color: #fff;
+          font-size: 13px;
+          font-weight: 900;
+          padding: 4px 11px;
+          border-radius: 999px;
+          border: 2px solid #fff;
+          pointer-events: none;
+          box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+        }
+        #heroBigModal {
+          position: fixed;
+          inset: 0;
+          z-index: 230;
+          background: rgba(10, 25, 47, 0.82);
+          backdrop-filter: blur(6px);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 16px;
+          padding: 20px;
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 0.28s ease;
+        }
+        #heroBigModal.open {
+          opacity: 1;
+          pointer-events: auto;
+        }
+        #heroBigModal .big-card-shell {
+          position: relative;
+          transform: scale(0.72);
+          transition: transform 0.36s cubic-bezier(0.34, 1.45, 0.64, 1);
+        }
+        #heroBigModal.open .big-card-shell {
+          transform: scale(1);
+        }
+        #heroBigModal .big-close-x {
+          position: absolute;
+          top: -16px;
+          right: -16px;
+          z-index: 20;
+          width: 48px;
+          height: 48px;
+          border-radius: 50%;
+          border: 3.5px solid #fff;
+          background: #DF4637;
+          color: #fff;
+          font-size: 24px;
+          font-weight: 900;
+          cursor: pointer;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        #heroBigModal .big-close-x:active { transform: scale(0.92); }
+        #heroBigModal .hero-photo-polaroid {
+          width: min(92vw, 760px, 92vh) !important;
+          max-width: none !important;
+          padding: 20px 22px 24px !important;
+          margin: 0 !important;
+          transform: none !important;
+          animation: none !important;
+          cursor: default !important;
+        }
+        #heroBigModal .hero-photo-polaroid.rarity-SSR {
+          animation: ssrGlowPulse 2.2s ease-in-out infinite !important;
+        }
+        #heroBigModal .hero-photo-stage {
+          height: clamp(260px, 52dvh, 470px) !important;
+        }
+        #heroBigModal .big-zoom-hint { display: none !important; }
+        #heroBigModal .rarity-corner-pill { font-size: 17px !important; padding: 6px 18px !important; }
+        #heroBigModal .hero-cert-stamp { width: 92px !important; height: 92px !important; font-size: 16px !important; }
+        #heroBigModal .hero-rank-label { font-size: clamp(22px, 2.8vw, 30px) !important; padding: 6px 26px !important; }
+        #heroBigModal .hero-card-slogan { font-size: clamp(16px, 1.8vw, 21px) !important; margin-top: 4px; }
+        #heroBigModal .polaroid-sign { font-size: clamp(13px, 1.3vw, 16px) !important; }
+        #heroBigModal .big-modal-btns {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+      `;
+      document.head.appendChild(style);
+
+      // 3. 自動建立大圖視窗 DOM
+      const modal = document.createElement('div');
+      modal.id = 'heroBigModal';
+      modal.innerHTML = `
+        <div class="big-card-shell">
+          <button class="big-close-x" id="bigCloseX" title="關閉">✕</button>
+          <div id="bigCardMount"></div>
+        </div>
+        <div class="big-modal-btns">
+          <button class="big-btn firework" id="bigFireworkBtn" style="flex:none;min-width:170px;">🎆 再放煙火</button>
+          <button class="big-btn secondary" id="bigCloseBtn" style="flex:none;min-width:200px;">✕ 關閉回到結算頁</button>
+        </div>
+      `;
+      document.body.appendChild(modal);
+
+      const mount = modal.querySelector('#bigCardMount');
+      const polaroid = document.getElementById('heroPolaroid');
+      const stage = document.getElementById('heroPhotoStage');
+
+      // 在原本的小卡右上角加上提示標籤（有看到這顆標籤就代表腳本已成功啟用）
+      if (stage && !stage.querySelector('.big-zoom-hint')) {
+        const hint = document.createElement('span');
+        hint.className = 'big-zoom-hint';
+        hint.textContent = '🔍 點擊放大拍照';
+        stage.appendChild(hint);
+      }
+
+      function openBigHero() {
+        if (!polaroid) return;
+        mount.innerHTML = '';
+        const clone = polaroid.cloneNode(true);
+        clone.removeAttribute('id');
+        clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+        clone.querySelectorAll('.big-zoom-hint').forEach((el) => el.remove());
+        mount.appendChild(clone);
+        requestAnimationFrame(() => modal.classList.add('open'));
+      }
+
+      function closeBigHero() {
+        modal.classList.remove('open');
+        if (typeof playTone === 'function') playTone(520, 0.08, 'sine', 0.08);
+      }
+
+      // 點擊結算頁左側英雄卡 -> 打開大圖
+      if (polaroid) {
+        polaroid.addEventListener('click', () => {
+          if (typeof playTone === 'function') playTone(660, 0.09, 'triangle', 0.1);
+          openBigHero();
+        });
+      }
+
+      // 關閉方式：右上角 X、下方關閉鈕、點半透明背景、按 Esc
+      modal.querySelector('#bigCloseX').addEventListener('click', closeBigHero);
+      modal.querySelector('#bigCloseBtn').addEventListener('click', closeBigHero);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeBigHero();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeBigHero();
+      });
+
+      // 大圖模式也可以放煙火
+      modal.querySelector('#bigFireworkBtn').addEventListener('click', () => {
+        const cv = document.getElementById('celebrationCanvas');
+        const w = cv ? cv.width : window.innerWidth;
+        const h = cv ? cv.height : window.innerHeight;
+        if (typeof launchConfettiShower === 'function') launchConfettiShower(45);
+        if (typeof launchFireworkBurst === 'function') launchFireworkBurst(w * (0.22 + Math.random() * 0.56), h * (0.16 + Math.random() * 0.28), 86, true);
+        if (typeof launchRocketFirework === 'function') launchRocketFirework(w * (0.2 + Math.random() * 0.6), h * (0.15 + Math.random() * 0.28), true);
+        if (typeof launchShootingStar === 'function') {
+          launchShootingStar();
+          setTimeout(launchShootingStar, 220);
+        }
+      });
+
+      // 接管原本函式：過關／圖鑑開啟時自動跳出大圖，切換頁面時自動關閉
+      if (typeof window.showScreen === 'function') {
+        const origShowScreen = window.showScreen;
+        window.showScreen = function (name) {
+          modal.classList.remove('open');
+          return origShowScreen.apply(this, arguments);
+        };
+      }
+
+      if (typeof window.displayResultCard === 'function') {
+        const origDisplay = window.displayResultCard;
+        window.displayResultCard = function (opts) {
+          const res = origDisplay.apply(this, arguments);
+          if (opts && opts.passed) {
+            setTimeout(openBigHero, 60);
+          }
+          return res;
+        };
+      }
+    })();
   </script>
 </body>
 </html>
